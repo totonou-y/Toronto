@@ -2,23 +2,23 @@
 <html lang="ja">
 <head>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TLVW9C6D"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Totonou" />
   <meta name="theme-color" content="#F6F5F0" />
-  <title>自律神経・ストレス計測＆勉強サポート｜リラックス・睡眠の質改善アプリ</title>
-<meta name="description" content="自律神経やストレスを簡単計測。朝や就寝前のリラックス、睡眠の質・生活の質を高める1日のアドバイスをお届けします。勉強をする前に計測すれば結果に基づいて今何をすべきか伝え、あなたに合った最も効率のいい勉強をお届けします。毎日計測して自分にあった理想の生活を送ってください。なんかしんどい日の体調管理や勉強サポートに。">
-    <link rel="icon" href="IMG_8481.jpeg" type="image/jpeg">
+  <title>自律神経・ストレス計測＆行動サポート｜リラックス・睡眠の質改善アプリ Totonou</title>
+  <meta name="description" content="自律神経やストレスを簡単計測。朝や就寝前のリラックス、睡眠の質・生活の質を高める1日のアドバイスをお届けします。勉強や筋トレなど行動の前に計測すれば結果に基づいて今何をすべきか具体的にご提案。毎日記録して自分に合った理想の生活を整えましょう。">
+  <link rel="icon" href="IMG_8481.jpeg" type="image/jpeg">
   <link rel="apple-touch-icon" href="IMG_8481.jpeg">
-    <meta property="og:title" content="トトノウ｜自律神経・ストレス計測＆勉強サポート" />
-  <meta property="og:description" content="自律神経やストレスを簡単計測。朝や就寝前のリラックス、睡眠の質・生活の質を高める1日のアドバイスをお届けします。勉強をする前に計測すれば結果に基づいて今何をすべきか伝え、あなたに合った最も効率のいい勉強をお届けします。毎日計測して自分にあった理想の生活を送ってください。なんかしんどい日の体調管理や勉強サポートに。" />
+  <meta property="og:title" content="トトノウ｜自律神経・ストレス計測＆行動サポート" />
+  <meta property="og:description" content="自律神経やストレスを簡単計測。朝や就寝前のリラックス、睡眠の質・生活の質を高める1日のアドバイスをお届けします。行動前の計測で今の状態に最適な進め方を提案します。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://totonou-y.github.io/Toronto/" />
   <meta property="og:image" content="https://totonou-y.github.io/Toronto/IMG_8481.jpeg" />
@@ -70,13 +70,31 @@
       flex-direction: column;
       position: relative;
       box-shadow: 0 0 30px rgba(0,0,0,0.06);
+      transition: box-shadow 0.4s ease;
+    }
+
+    /* Subtle visual feedback pulse (especially helpful on iOS where vibration is unsupported) */
+    .feedback-flash {
+      position: fixed;
+      inset: 0;
+      max-width: 480px;
+      margin: 0 auto;
+      pointer-events: none;
+      z-index: 90;
+      box-shadow: inset 0 0 0 6px rgba(74, 124, 89, 0.45);
+      background: rgba(74, 124, 89, 0.06);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .feedback-flash.show {
+      opacity: 1;
     }
 
     /* Header */
     .app-header {
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 25;
       background: rgba(246, 245, 240, 0.92);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
@@ -107,6 +125,13 @@
       margin: 0;
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      position: relative;
+    }
+
     .info-btn {
       width: 30px;
       height: 30px;
@@ -120,6 +145,66 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      transition: all 0.2s;
+    }
+    .info-btn.sound-on {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    /* Ambient Sound Popover */
+    .sound-popover {
+      position: absolute;
+      top: 38px;
+      right: 0;
+      width: 210px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 10px 28px rgba(44, 51, 46, 0.14);
+      padding: 10px;
+      display: none;
+      z-index: 40;
+    }
+    .sound-popover.open {
+      display: block;
+    }
+    .sound-opt {
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: transparent;
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 13px;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sound-opt:hover {
+      background: var(--surface-soft);
+    }
+    .sound-opt.active {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+    .sound-vol-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .sound-vol-row input {
+      flex: 1;
+      accent-color: var(--primary);
     }
 
     /* Main Content */
@@ -189,6 +274,39 @@
       background: var(--surface);
       color: var(--text);
       box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    /* Compact Action Selector Strip (under 行動前) */
+    .action-strip-wrap {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: none;
+    }
+    .action-strip-wrap.show {
+      display: block;
+    }
+    .action-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .action-chip {
+      border: 1px solid var(--border);
+      background: #FAF9F5;
+      color: var(--text-muted);
+      border-radius: 99px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .action-chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
     }
 
     /* Buttons */
@@ -463,6 +581,81 @@
       background: #fff;
     }
 
+    /* Night Reflection & Morning Sleep Box in Done Screen */
+    .done-extra-box {
+      text-align: left;
+      background: #FAF9F5;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .done-extra-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+    .done-check-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+    .done-check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s;
+    }
+    .done-check-label input {
+      accent-color: var(--primary);
+      margin: 0;
+    }
+    .done-check-label:has(input:checked) {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    /* Face 5-Level Rating */
+    .face-rating-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .face-btn {
+      flex: 1;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 8px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .face-btn .em { font-size: 22px; line-height: 1.1; }
+    .face-btn .lb { font-size: 10px; color: var(--text-muted); font-weight: 600; }
+    .face-btn.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+    .face-btn.selected .lb {
+      color: var(--primary-dark);
+    }
+
     .reason-list {
       text-align: left;
       background: var(--danger-soft);
@@ -533,6 +726,18 @@
       left: 50%;
     }
 
+    .result-sub-strip {
+      margin-top: 12px;
+      background: #FAF9F5;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: left;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+
     .advice-block {
       margin-bottom: 12px;
       padding-bottom: 12px;
@@ -547,13 +752,23 @@
       font-size: 13px;
       font-weight: 700;
       color: var(--primary-dark);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
     .advice-body {
       font-size: 13.5px;
       line-height: 1.65;
       color: var(--text);
       margin: 0;
+    }
+    .advice-example {
+      margin-top: 6px;
+      padding: 8px 10px;
+      background: #FAF9F5;
+      border-left: 3px solid var(--primary);
+      border-radius: 0 8px 8px 0;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text);
     }
 
     .care-shortcut {
@@ -599,9 +814,13 @@
       text-align: left;
       cursor: pointer;
       box-shadow: var(--shadow);
+      transition: transform 0.1s;
+    }
+    .care-card:active {
+      transform: scale(0.98);
     }
     .care-card .ic { font-size: 24px; margin-bottom: 6px; }
-    .care-card .tt { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+    .care-card .tt { font-size: 13.5px; font-weight: 700; margin-bottom: 3px; color: var(--text); }
     .care-card .ds { font-size: 11.5px; color: var(--text-muted); line-height: 1.4; }
 
     /* Care Active Modal / Overlay */
@@ -615,6 +834,7 @@
       display: none;
       flex-direction: column;
       padding: 20px 18px calc(24px + var(--safe-bottom));
+      overflow-y: auto;
     }
     .care-overlay.active {
       display: flex;
@@ -648,11 +868,65 @@
       transition: transform 1s ease-in-out;
       margin: 20px 0;
     }
+    .calm-quote-box {
+      min-height: 48px;
+      max-width: 310px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin: 10px 0 4px;
+      transition: opacity 0.6s ease;
+    }
+    .care-overlay.dark-mode .calm-quote-box {
+      background: rgba(74, 124, 89, 0.18);
+      color: #CFE3D5;
+    }
     .timer-big {
       font-size: 46px;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       margin: 14px 0;
+    }
+    .journal-textarea {
+      width: 100%;
+      max-width: 380px;
+      min-height: 150px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-family: inherit;
+      line-height: 1.65;
+      background: var(--surface);
+      color: var(--text);
+      resize: vertical;
+      margin: 12px 0;
+    }
+    .ripple-stage {
+      width: 180px;
+      height: 180px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 18px 0;
+    }
+    .ripple-ring {
+      position: absolute;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      border: 2px solid rgba(74, 124, 89, 0.5);
+      animation: calmRipple 6s infinite ease-out;
+    }
+    .ripple-ring:nth-child(2) { animation-delay: 2s; }
+    .ripple-ring:nth-child(3) { animation-delay: 4s; }
+    @keyframes calmRipple {
+      0% { transform: scale(0.7); opacity: 0.75; }
+      100% { transform: scale(2.5); opacity: 0; }
     }
 
     /* History: Chart & Calendar */
@@ -775,6 +1049,35 @@
       padding: 4px 6px;
     }
 
+    /* Subtle Journal Archive Accordion in History */
+    .subtle-details {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+    .subtle-details summary {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .subtle-details summary::-webkit-details-marker { display: none; }
+    .journal-archive-item {
+      background: #FAF9F5;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin-top: 8px;
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+
     /* Bottom Tab Bar */
     .bottom-nav {
       position: fixed;
@@ -814,7 +1117,7 @@
       height: 22px;
     }
 
-    /* Info Modal */
+    /* Modals (Info & Goals Setup) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -830,11 +1133,33 @@
     .modal-sheet {
       width: 100%;
       max-width: 480px;
-      max-height: 82dvh;
+      max-height: 85dvh;
       background: var(--surface);
       border-radius: 22px 22px 0 0;
       padding: 18px 18px calc(22px + var(--safe-bottom));
       overflow-y: auto;
+    }
+    .goal-pick-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+    .goal-pick-btn {
+      border: 1.5px solid var(--border);
+      background: #FAF9F5;
+      color: var(--text);
+      border-radius: 99px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .goal-pick-btn.selected {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
     }
 
     .warn-banner {
@@ -851,6 +1176,7 @@
   </style>
 </head>
 <body>
+  <div class="feedback-flash" id="feedbackFlash"></div>
   <div class="app-shell">
     <!-- Hidden Video Element -->
     <video id="hiddenVideo" playsinline webkit-playsinline muted autoplay></video>
@@ -861,7 +1187,25 @@
         <div class="brand-dot"></div>
         <h1 class="brand-title">Totonou</h1>
       </div>
-      <button class="info-btn" id="openInfoBtn" aria-label="計測の仕組みと根拠">i</button>
+      <div class="header-actions">
+        <button class="info-btn" id="openSoundBtn" aria-label="自然音BGM">🔇</button>
+        <button class="info-btn" id="openGoalsBtn" aria-label="行動テーマ設定">⚙</button>
+        <button class="info-btn" id="openInfoBtn" aria-label="計測の仕組みと根拠">i</button>
+
+        <!-- Ambient Sound Popover -->
+        <div class="sound-popover" id="soundPopover">
+          <div style="font-size:11.5px; font-weight:700; color:var(--text-muted); padding:2px 6px 6px;">落ち着く自然音（どの画面でも再生）</div>
+          <button class="sound-opt active" data-sound="off"><span>🔇 オフ</span><span class="chk">✓</span></button>
+          <button class="sound-opt" data-sound="rain"><span>🌧️ 静かな雨</span><span class="chk"></span></button>
+          <button class="sound-opt" data-sound="wave"><span>🌊 穏やかな波</span><span class="chk"></span></button>
+          <button class="sound-opt" data-sound="fire"><span>🔥 焚き火</span><span class="chk"></span></button>
+          <button class="sound-opt" data-sound="forest"><span>🌲 森の風</span><span class="chk"></span></button>
+          <div class="sound-vol-row">
+            <span>音量</span>
+            <input type="range" id="soundVolRange" min="0.05" max="1" step="0.05" value="0.45" />
+          </div>
+        </div>
+      </div>
     </header>
 
     <!-- Main Views -->
@@ -875,8 +1219,16 @@
             <div class="muted" style="margin-bottom:6px; font-weight:600;">計測タイミング</div>
             <div class="seg-group" style="margin-bottom:0;" id="slotSelector">
               <button class="seg-btn" data-slot="morning">朝</button>
-              <button class="seg-btn" data-slot="study">勉強前</button>
+              <button class="seg-btn" data-slot="study">行動前</button>
               <button class="seg-btn" data-slot="sleep">就寝前</button>
+            </div>
+            <!-- Compact Action Picker (shown only when 行動前 is active) -->
+            <div class="action-strip-wrap" id="actionStripWrap">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="muted" style="font-size:11.5px; font-weight:600;">今から取り組む行動（20分〜）</span>
+                <button type="button" onclick="openGoalsModal()" style="border:none; background:none; color:var(--primary); font-size:11.5px; font-weight:700; cursor:pointer; padding:0;">項目変更</button>
+              </div>
+              <div class="action-chips" id="actionChips"></div>
             </div>
           </div>
 
@@ -936,7 +1288,6 @@
                     <circle cx="32" cy="22" r="5" fill="#4A7C59" stroke="#fff" stroke-width="1.5"/>
                     <circle cx="32" cy="34" r="5" fill="#1F2421" stroke="#fff" stroke-width="1.2"/>
                     <circle cx="42" cy="28" r="3.5" fill="#FBBF24"/>
-                    <!-- Finger -->
                     <path d="M88 46 C76 42, 60 32, 42 26 C35 24, 30 29, 34 35 C42 44, 62 56, 84 66" fill="#F4C7A6" stroke="#A67452" stroke-width="2" stroke-linecap="round"/>
                     <circle cx="37" cy="27" r="10" stroke="#4A7C59" stroke-width="2" stroke-dasharray="3 2"/>
                   </svg>
@@ -1005,6 +1356,26 @@
             </div>
           </div>
 
+          <!-- Morning Sleep Inference Preview -->
+          <div id="doneMorningSleepBox" class="done-extra-box" style="display:none;">
+            <div class="done-extra-title">☀️ 起床・推定睡眠データ</div>
+            <div id="doneMorningSleepText" class="muted" style="color:var(--text);"></div>
+          </div>
+
+          <!-- Night Reflection (Checkboxes + Face Rating) -->
+          <div id="doneNightBox" class="done-extra-box" style="display:none;">
+            <div class="done-extra-title">🌙 今日できたこと（チェック）</div>
+            <div id="doneNightChecks" class="done-check-grid"></div>
+            <div class="done-extra-title" style="margin-top:4px;">今日の充実度（5段階）</div>
+            <div class="face-rating-row" id="doneFaceRow">
+              <button type="button" class="face-btn" data-val="1"><span class="em">😫</span><span class="lb">しんどい</span></button>
+              <button type="button" class="face-btn" data-val="2"><span class="em">😕</span><span class="lb">いまいち</span></button>
+              <button type="button" class="face-btn selected" data-val="3"><span class="em">😐</span><span class="lb">ふつう</span></button>
+              <button type="button" class="face-btn" data-val="4"><span class="em">🙂</span><span class="lb">いい感じ</span></button>
+              <button type="button" class="face-btn" data-val="5"><span class="em">😌</span><span class="lb">最高</span></button>
+            </div>
+          </div>
+
           <input type="text" id="doneMemoInput" class="memo-input" placeholder="一言メモ（例：よく眠れた、少し眠い）※任意" maxlength="60" />
 
           <button class="btn btn-primary" id="confirmSaveBtn">完了して結果を見る</button>
@@ -1062,22 +1433,26 @@
                 <div class="balance-thumb" id="resBalanceThumb"></div>
               </div>
             </div>
+
+            <!-- Context Strip (Morning sleep/missed actions OR Night summary) -->
+            <div id="resSubStrip" class="result-sub-strip" style="display:none;"></div>
           </div>
 
           <!-- Personalized Advice -->
           <div class="card">
             <div class="card-title">今からのアドバイス</div>
             <div class="advice-block">
-              <div class="advice-head">📚 勉強の進め方</div>
+              <div class="advice-head" id="advHead1">🎯 今からの進め方</div>
               <p class="advice-body" id="advStudy">--</p>
+              <div class="advice-example" id="advExample" style="display:none;"></div>
             </div>
             <div class="advice-block">
-              <div class="advice-head">⚡ 今すぐおすすめの行動</div>
+              <div class="advice-head">⚡ 今すぐおすすめのサポート（3〜5分）</div>
               <p class="advice-body" id="advAction">--</p>
               <div class="care-shortcut" id="advCareButtons"></div>
             </div>
             <div class="advice-block">
-              <div class="advice-head">🌿 今日の生活の仕方</div>
+              <div class="advice-head" id="advHead3">🌿 今日の健康・生活の仕方</div>
               <p class="advice-body" id="advLife">--</p>
             </div>
           </div>
@@ -1093,8 +1468,8 @@
       <!-- TAB 3: CARE -->
       <section id="tab-care" class="tab-view">
         <div class="card" style="padding:14px;">
-          <div class="card-title" style="margin-bottom:4px;">セルフケア実践</div>
-          <p class="muted" style="margin:0;">計測結果やその時の気分に合わせて、すぐに取り組める4つのモードです。</p>
+          <div class="card-title" style="margin-bottom:4px;">セルフケア・行動前サポート</div>
+          <p class="muted" style="margin:0;">計測結果やその時の気分に合わせて、3〜5分からすぐに取り組めるモードです。</p>
         </div>
 
         <div class="care-grid">
@@ -1111,21 +1486,46 @@
           <button class="care-card" onclick="openCare('meditation')">
             <div class="ic">🧘</div>
             <div class="tt">マインドフルネス瞑想</div>
-            <div class="ds">穏やかな音とタイマーで雑念を手放します。</div>
+            <div class="ds">落ち着く言葉とタイマーで雑念を手放します。</div>
           </button>
           <button class="care-card" onclick="openCare('focus')">
             <div class="ic">⏱️</div>
-            <div class="tt">集中勉強タイマー</div>
+            <div class="tt">集中タイマー</div>
             <div class="ds">25分または50分で区切って一気に取り組みます。</div>
+          </button>
+          <button class="care-card" onclick="openCare('journal')">
+            <div class="ic">✍️</div>
+            <div class="tt">ジャーナリング</div>
+            <div class="ds">3〜5分で頭の中のモヤモヤを書き出して整えます。</div>
+          </button>
+          <button class="care-card" onclick="openCare('eye')">
+            <div class="ic">👁️</div>
+            <div class="tt">目のリセット</div>
+            <div class="ds">3分間の温め＆遠視ガイドで脳と目の疲れを軽減。</div>
+          </button>
+          <button class="care-card" onclick="openCare('pmr')">
+            <div class="ic">💪</div>
+            <div class="tt">3分・筋弛緩法</div>
+            <div class="ds">力を入れてストンと抜き、体のこわばりをほどきます。</div>
+          </button>
+          <button class="care-card" onclick="openCare('soundscape')">
+            <div class="ic">🌊</div>
+            <div class="tt">サウンドスケープ</div>
+            <div class="ds">波紋と自然音だけに集中して頭を空っぽにします。</div>
+          </button>
+          <button class="care-card" onclick="openCare('switch')" style="grid-column: span 2;">
+            <div class="ic">🧊</div>
+            <div class="tt">1分・切り替えスイッチ</div>
+            <div class="ds">だるい朝や行動前のやる気が出ない時に、水・背伸び・深呼吸で静かにスイッチを入れます。</div>
           </button>
         </div>
       </section>
 
       <!-- TAB 4: HISTORY -->
       <section id="tab-history" class="tab-view">
-        <!-- 2-Line Graph (Morning vs Study) -->
+        <!-- 2-Line Graph (Morning vs Pre-Action) -->
         <div class="card">
-          <div class="card-title">推移グラフ（朝 vs 勉強前）</div>
+          <div class="card-title">推移グラフ（朝 vs 行動前）</div>
           <div class="seg-group" id="chartPeriodSeg">
             <button class="seg-btn active" data-period="day">日別</button>
             <button class="seg-btn" data-period="week">週別平均</button>
@@ -1142,7 +1542,7 @@
           </div>
           <div class="legend-row">
             <div class="legend-item"><span class="legend-dot" style="background:#4A7C59;"></span>朝</div>
-            <div class="legend-item"><span class="legend-dot" style="background:#C88A55;"></span>勉強前（複数回は平均）</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#C88A55;"></span>行動前（複数回は平均）</div>
           </div>
         </div>
 
@@ -1161,6 +1561,15 @@
           <div class="card-title" id="selectedDayTitle">選択した日の記録</div>
           <div id="selectedDayRecords"></div>
         </div>
+
+        <!-- Subtle Discreet Journal Archive -->
+        <details class="subtle-details" id="journalArchiveDetails">
+          <summary>
+            <span>✍️ 過去のジャーナリングメモ（<span id="journalCountSpan">0</span>件）</span>
+            <span style="font-size:11px;">開く ▾</span>
+          </summary>
+          <div id="journalArchiveList" style="margin-top:6px;"></div>
+        </details>
 
         <!-- Local Data Backup -->
         <div class="card" style="padding:12px 14px;">
@@ -1203,6 +1612,19 @@
       <div class="care-center" id="careBody"></div>
     </div>
 
+    <!-- Goals Setup Modal (First Launch & Settings) -->
+    <div class="modal-backdrop" id="goalsModal">
+      <div class="modal-sheet">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <b style="font-size:16px;">整えたい行動を選択（複数可）</b>
+          <button class="btn btn-secondary btn-sm" id="closeGoalsBtn">閉じる</button>
+        </div>
+        <p class="muted" style="margin:0;">普段取り組む20分以上の行動を選んでください。行動前の計測アドバイスや夜の振り返りに反映されます（右上の⚙からいつでも変更できます）。</p>
+        <div class="goal-pick-grid" id="goalPickGrid"></div>
+        <button class="btn btn-primary" id="saveGoalsBtn">この内容で保存する</button>
+      </div>
+    </div>
+
     <!-- Subtle Science & Evidence Modal -->
     <div class="modal-backdrop" id="infoModal">
       <div class="modal-sheet">
@@ -1215,12 +1637,12 @@
           スマホのライトで指先を照らし、心拍に伴う毛細血管の血流量のわずかな変化（赤色光の吸収率変化）をカメラで読み取る手法です。スポーツ科学やウェルネス分野で広く用いられています。</p>
           <p><b>2. HRV（RMSSD）と自律神経</b><br>
           隣り合う心拍間隔（IBI）の差の二乗平均平方根（RMSSD）は、副交感神経（リラックス・回復）の働きを反映する国際的な標準指標です。</p>
-          <p><b>3. 自分の平均（ベースライン）との比較</b><br>
-          HRVは体質や年齢による個人差が大きいため、他人と比べるのではなく「自分の普段の平均からの変化」で疲労や回復を判断するのが生理学の基本です。</p>
+          <p><b>3. 自分の平均（ベースライン）と行動ログ</b><br>
+          HRVは体質や年齢による個人差が大きいため、「自分の普段の平均からの変化」と「睡眠・行動・充実度」を掛け合わせることで、あなた専用の最適な生活パターンを分析します。</p>
           <p><b>4. 精度と限界について</b><br>
-          スマホカメラ（約30fps）による計測は医療用心電図に比べ簡易的であり、手ブレや押し当ての強さで誤差が出ます。本アプリでは不正確な数値を出さないよう厳格な品質チェックを行っていますが、医療診断を目的としたものではありません。また、0〜100点のスコアは分かりやすさのための独自換算です。</p>
+          スマホカメラ（約30fps）による計測は医療用心電図に比べ簡易的であり、手ブレや押し当ての強さで誤差が出ます。本アプリでは不正確な数値を出さないよう厳格な品質チェックを行っていますが、医療診断を目的としたものではありません。</p>
           <p><b>5. データの保存先</b><br>
-          すべての計測記録はお使いのスマートフォン内（ブラウザの localStorage）にのみ保存され、外部サーバーへ送信されることはありません。</p>
+          すべての計測記録やメモはお使いのスマートフォン内（ブラウザの localStorage）にのみ保存され、外部サーバーへ送信されることはありません。</p>
         </div>
       </div>
     </div>
@@ -1228,15 +1650,52 @@
 
   <script>
     // ==========================================
-    // 1. Storage & State
+    // 1. Storage, Master Data & State
     // ==========================================
     const STORAGE_KEY = 'totonou_records_v1';
-    const SLOT_LABELS = { morning: '朝', study: '勉強前', sleep: '就寝前' };
+    const GOALS_KEY = 'totonou_v2_goals';
+    const JOURNALS_KEY = 'totonou_v2_journals';
 
-    let records = loadRecords();
+    const SLOT_LABELS = { morning: '朝', study: '行動前', sleep: '就寝前' };
+    const FACE_MAP = { 1: '😫', 2: '😕', 3: '😐', 4: '🙂', 5: '😌' };
+    const FACE_TEXT = { 1: 'しんどい', 2: 'いまいち', 3: 'ふつう', 4: 'いい感じ', 5: '最高' };
+
+    const ALL_ACTIONS = [
+      { id: 'study',    label: '勉強',             icon: '✏️' },
+      { id: 'workout',  label: '筋トレ',           icon: '💪' },
+      { id: 'sports',   label: 'スポーツ',         icon: '⚽' },
+      { id: 'reading',  label: '読書',             icon: '📚' },
+      { id: 'walk',     label: '散歩・自然に触れる', icon: '🌿' },
+      { id: 'bath',     label: '入浴・サウナ',     icon: '♨️' },
+      { id: 'stretch',  label: 'ストレッチ・ヨガ', icon: '🧘' },
+      { id: 'detox',    label: 'デジタルデトックス', icon: '📵' },
+      { id: 'hobby',    label: '創作・趣味',       icon: '🎨' },
+      { id: 'cleaning', label: '部屋の片付け・掃除', icon: '🧹' },
+      { id: 'cooking',  label: '料理・自炊',       icon: '🍳' },
+      { id: 'skill',    label: '資格・スキル学習', icon: '📝' }
+    ];
+
+    function getActionObj(id) {
+      return ALL_ACTIONS.find(a => a.id === id) || ALL_ACTIONS[0];
+    }
+
+    let records = loadJSON(STORAGE_KEY, []);
+    if (Array.isArray(records)) records.sort((a, b) => a.timestamp - b.timestamp);
+    else records = [];
+
+    let userGoals = loadJSON(GOALS_KEY, null);
+    let isFirstVisit = !Array.isArray(userGoals) || userGoals.length === 0;
+    if (isFirstVisit) userGoals = ['study', 'workout', 'reading'];
+
+    let journals = loadJSON(JOURNALS_KEY, []);
+    if (!Array.isArray(journals)) journals = [];
+
     let currentSlot = detectDefaultSlot();
+    let currentAction = userGoals[0] || 'study';
     let currentMode = 'camera';
     let pendingResult = null;
+    let pendingSleepEstimate = null;
+    let currentNightRating = 3;
     let activeResultId = records.length ? records[records.length - 1].id : null;
 
     // Calendar & Chart state
@@ -1247,18 +1706,23 @@
     let chartPeriod = 'day';
     let chartMetric = 'score';
 
-    function loadRecords() {
+    function loadJSON(key, fallback) {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        const arr = raw ? JSON.parse(raw) : [];
-        return Array.isArray(arr) ? arr.sort((a, b) => a.timestamp - b.timestamp) : [];
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
       } catch (e) {
-        return [];
+        return fallback;
       }
     }
 
     function saveRecords() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+    }
+    function saveGoalsStorage() {
+      localStorage.setItem(GOALS_KEY, JSON.stringify(userGoals));
+    }
+    function saveJournalsStorage() {
+      localStorage.setItem(JOURNALS_KEY, JSON.stringify(journals));
     }
 
     function detectDefaultSlot() {
@@ -1280,9 +1744,276 @@
       return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
     }
 
+    function isWeekendDate(dateStr) {
+      const d = new Date(dateStr + 'T12:00:00');
+      const dow = d.getDay();
+      return dow === 0 || dow === 6;
+    }
+
     // ==========================================
-    // 2. Navigation & UI Init
+    // 2. Global Audio (Chime + Nature BGM) & Haptics
     // ==========================================
+    let sharedAudioCtx = null;
+    function getAudioCtx() {
+      if (!sharedAudioCtx) {
+        sharedAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (sharedAudioCtx.state === 'suspended') {
+        sharedAudioCtx.resume().catch(() => {});
+      }
+      return sharedAudioCtx;
+    }
+
+    function playChime(freq = 528, dur = 1.2) {
+      try {
+        const ctx = getAudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        gain.gain.setValueAtTime(0.001, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.14, ctx.currentTime + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    function triggerFeedback(kind = 'done') {
+      // Vibration (Android)
+      if (navigator.vibrate) {
+        if (kind === 'done') navigator.vibrate([70, 50, 110]);
+        else if (kind === 'step') navigator.vibrate(40);
+        else navigator.vibrate([120, 80, 120, 80, 180]);
+      }
+      // Subtle screen glow (especially for iPhone where vibrate is restricted)
+      const flash = document.getElementById('feedbackFlash');
+      if (flash) {
+        flash.classList.add('show');
+        setTimeout(() => flash.classList.remove('show'), 450);
+      }
+      // Gentle chime
+      if (kind === 'done') {
+        playChime(528, 1.0);
+        setTimeout(() => playChime(660, 1.3), 260);
+      } else if (kind === 'finish') {
+        playChime(528, 1.4);
+        setTimeout(() => playChime(660, 1.5), 350);
+        setTimeout(() => playChime(792, 1.8), 700);
+      } else if (kind === 'step') {
+        playChime(440, 0.5);
+      }
+    }
+
+    // Procedural Nature Sound Engine (Works offline on GitHub Pages with 0 external files)
+    const AmbientSound = {
+      type: 'off',
+      volume: 0.45,
+      masterGain: null,
+      nodes: [],
+      extraTimer: null,
+
+      stop() {
+        if (this.extraTimer) { clearInterval(this.extraTimer); this.extraTimer = null; }
+        this.nodes.forEach(n => { try { n.stop && n.stop(); n.disconnect && n.disconnect(); } catch (e) {} });
+        this.nodes = [];
+        if (this.masterGain) {
+          try { this.masterGain.disconnect(); } catch (e) {}
+          this.masterGain = null;
+        }
+        this.type = 'off';
+        updateSoundUI();
+      },
+
+      setVolume(v) {
+        this.volume = v;
+        if (this.masterGain && sharedAudioCtx) {
+          this.masterGain.gain.setTargetAtTime(v * 0.25, sharedAudioCtx.currentTime, 0.1);
+        }
+      },
+
+      start(kind) {
+        this.stop();
+        if (kind === 'off') return;
+        try {
+          const ctx = getAudioCtx();
+          const master = ctx.createGain();
+          master.gain.setValueAtTime(0.001, ctx.currentTime);
+          master.gain.exponentialRampToValueAtTime(Math.max(0.01, this.volume * 0.25), ctx.currentTime + 0.8);
+          master.connect(ctx.destination);
+          this.masterGain = master;
+
+          // Generate 3s seamless pink/brown noise buffer
+          const sr = ctx.sampleRate;
+          const len = sr * 3;
+          const buf = ctx.createBuffer(1, len, sr);
+          const data = buf.getChannelData(0);
+          let last = 0;
+          for (let i = 0; i < len; i++) {
+            const white = Math.random() * 2 - 1;
+            last = (last + 0.04 * white) / 1.04;
+            data[i] = kind === 'rain' ? (white * 0.35 + last * 1.8) : last * 2.8;
+          }
+
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+          src.loop = true;
+
+          const filter = ctx.createBiquadFilter();
+          if (kind === 'rain') {
+            filter.type = 'bandpass';
+            filter.frequency.value = 1100;
+            filter.Q.value = 0.6;
+            src.connect(filter);
+            filter.connect(master);
+          } else if (kind === 'wave') {
+            filter.type = 'lowpass';
+            filter.frequency.value = 480;
+            const waveGain = ctx.createGain();
+            waveGain.gain.value = 0.55;
+            const lfo = ctx.createOscillator();
+            const lfoDepth = ctx.createGain();
+            lfo.frequency.value = 0.13; // ~7.7s calm surf cycle
+            lfoDepth.gain.value = 0.4;
+            lfo.connect(lfoDepth);
+            lfoDepth.connect(waveGain.gain);
+            lfo.start();
+            src.connect(filter);
+            filter.connect(waveGain);
+            waveGain.connect(master);
+            this.nodes.push(lfo, lfoDepth, waveGain);
+          } else if (kind === 'fire') {
+            filter.type = 'lowpass';
+            filter.frequency.value = 260;
+            src.connect(filter);
+            filter.connect(master);
+            // Gentle random crackles
+            this.extraTimer = setInterval(() => {
+              if (this.type !== 'fire' || !this.masterGain) return;
+              if (Math.random() > 0.45) return;
+              const pop = ctx.createOscillator();
+              const pGain = ctx.createGain();
+              pop.type = 'triangle';
+              pop.frequency.value = 800 + Math.random() * 1400;
+              pGain.gain.setValueAtTime(0.001, ctx.currentTime);
+              pGain.gain.linearRampToValueAtTime(0.08 * this.volume, ctx.currentTime + 0.005);
+              pGain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.035);
+              pop.connect(pGain);
+              pGain.connect(ctx.destination);
+              pop.start();
+              pop.stop(ctx.currentTime + 0.04);
+            }, 220);
+          } else if (kind === 'forest') {
+            filter.type = 'bandpass';
+            filter.frequency.value = 520;
+            filter.Q.value = 1.4;
+            const lfo = ctx.createOscillator();
+            const lfoGain = ctx.createGain();
+            lfo.frequency.value = 0.09;
+            lfoGain.gain.value = 220;
+            lfo.connect(lfoGain);
+            lfoGain.connect(filter.frequency);
+            lfo.start();
+            src.connect(filter);
+            filter.connect(master);
+            this.nodes.push(lfo, lfoGain);
+          }
+
+          src.start();
+          this.nodes.push(src, filter);
+          this.type = kind;
+          updateSoundUI();
+        } catch (e) {}
+      }
+    };
+
+    function updateSoundUI() {
+      const btn = document.getElementById('openSoundBtn');
+      const isOn = AmbientSound.type !== 'off';
+      btn.textContent = isOn ? '🔊' : '🔇';
+      btn.classList.toggle('sound-on', isOn);
+      document.querySelectorAll('.sound-opt').forEach(opt => {
+        const active = opt.dataset.sound === AmbientSound.type;
+        opt.classList.toggle('active', active);
+        opt.querySelector('.chk').textContent = active ? '✓' : '';
+      });
+    }
+
+    document.getElementById('openSoundBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      document.getElementById('soundPopover').classList.toggle('open');
+    });
+    document.querySelectorAll('.sound-opt').forEach(opt => {
+      opt.addEventListener('click', () => {
+        AmbientSound.start(opt.dataset.sound);
+      });
+    });
+    document.getElementById('soundVolRange').addEventListener('input', (e) => {
+      AmbientSound.setVolume(Number(e.target.value));
+    });
+    document.addEventListener('click', (e) => {
+      const pop = document.getElementById('soundPopover');
+      if (pop.classList.contains('open') && !pop.contains(e.target) && e.target.id !== 'openSoundBtn') {
+        pop.classList.remove('open');
+      }
+    });
+
+    // ==========================================
+    // 3. Goals Modal & Navigation UI
+    // ==========================================
+    function renderGoalsModalGrid() {
+      const grid = document.getElementById('goalPickGrid');
+      grid.innerHTML = ALL_ACTIONS.map(a => `
+        <button type="button" class="goal-pick-btn ${userGoals.includes(a.id) ? 'selected' : ''}" data-aid="${a.id}">
+          ${a.icon} ${a.label}
+        </button>
+      `).join('');
+      grid.querySelectorAll('.goal-pick-btn').forEach(b => {
+        b.addEventListener('click', () => b.classList.toggle('selected'));
+      });
+    }
+
+    function openGoalsModal() {
+      renderGoalsModalGrid();
+      document.getElementById('goalsModal').classList.add('active');
+    }
+
+    document.getElementById('openGoalsBtn').addEventListener('click', openGoalsModal);
+    document.getElementById('closeGoalsBtn').addEventListener('click', () => {
+      document.getElementById('goalsModal').classList.remove('active');
+    });
+    document.getElementById('goalsModal').addEventListener('click', (e) => {
+      if (e.target.id === 'goalsModal') e.target.classList.remove('active');
+    });
+    document.getElementById('saveGoalsBtn').addEventListener('click', () => {
+      const picked = Array.from(document.querySelectorAll('#goalPickGrid .goal-pick-btn.selected')).map(b => b.dataset.aid);
+      if (picked.length === 0) {
+        alert('1つ以上選んでください。');
+        return;
+      }
+      userGoals = picked;
+      saveGoalsStorage();
+      if (!userGoals.includes(currentAction)) currentAction = userGoals[0];
+      renderActionChips();
+      document.getElementById('goalsModal').classList.remove('active');
+    });
+
+    function renderActionChips() {
+      const box = document.getElementById('actionChips');
+      box.innerHTML = userGoals.map(id => {
+        const a = getActionObj(id);
+        return `<button type="button" class="action-chip ${id === currentAction ? 'active' : ''}" data-aid="${id}">${a.icon} ${a.label}</button>`;
+      }).join('');
+      box.querySelectorAll('.action-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentAction = btn.dataset.aid;
+          renderActionChips();
+        });
+      });
+    }
+
     function switchTab(tabName) {
       document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
       document.getElementById(`tab-${tabName}`).classList.add('active');
@@ -1303,6 +2034,8 @@
       document.querySelectorAll('#slotSelector .seg-btn').forEach(b => {
         b.classList.toggle('active', b.dataset.slot === currentSlot);
       });
+      const strip = document.getElementById('actionStripWrap');
+      strip.classList.toggle('show', currentSlot === 'study');
     }
     document.querySelectorAll('#slotSelector .seg-btn').forEach(b => {
       b.addEventListener('click', () => {
@@ -1310,6 +2043,7 @@
         updateSlotUI();
       });
     });
+    renderActionChips();
     updateSlotUI();
 
     // Mode selector
@@ -1338,8 +2072,13 @@
       if (e.target.id === 'infoModal') e.target.classList.remove('active');
     });
 
+    // First-visit goals modal prompt
+    if (isFirstVisit) {
+      setTimeout(() => openGoalsModal(), 350);
+    }
+
     // ==========================================
-    // 3. Camera PPG Measurement (Strict Quality Check)
+    // 4. Camera PPG Measurement (Strict Quality Check)
     // ==========================================
     const MEASURE_DURATION_MS = 20000;
     let camStream = null;
@@ -1350,8 +2089,8 @@
     let camTimerInterval = null;
     let camRafId = null;
 
-    let rawSamples = [];      // { t, r, g, covered }
-    let filteredWave = [];    // for display
+    let rawSamples = [];
+    let filteredWave = [];
     let sampleCanvas = document.createElement('canvas');
     sampleCanvas.width = 40;
     sampleCanvas.height = 40;
@@ -1367,10 +2106,7 @@
       document.getElementById('iosFullscreenWarn').style.display = 'block';
     });
 
-    document.getElementById('switchToTapFromWarn').addEventListener('click', () => {
-      setMode('tap');
-    });
-
+    document.getElementById('switchToTapFromWarn').addEventListener('click', () => setMode('tap'));
     document.getElementById('startCamBtn').addEventListener('click', startCameraMeasurement);
     document.getElementById('stopCamBtn').addEventListener('click', () => stopCameraMeasurement(true));
     document.getElementById('torchBtn').addEventListener('click', toggleTorch);
@@ -1403,11 +2139,7 @@
       videoEl.setAttribute('webkit-playsinline', '');
       videoEl.muted = true;
 
-      try {
-        await videoEl.play();
-      } catch (e) {}
-
-      // Try turning on torch automatically
+      try { await videoEl.play(); } catch (e) {}
       await setTorch(true);
 
       camRunning = true;
@@ -1419,7 +2151,6 @@
       document.getElementById('camLiveSection').style.display = 'block';
       document.getElementById('camLiveBpm').textContent = '--';
 
-      // Independent 100ms timer to guarantee completion
       camTimerInterval = setInterval(() => {
         if (!camRunning) return;
         const elapsed = Date.now() - camStartTime;
@@ -1475,7 +2206,6 @@
       if (!camRunning) return;
 
       if (videoEl.readyState >= 2 && videoEl.videoWidth > 0) {
-        // Draw non-zoomed (contain) preview
         const pw = previewCanvas.width;
         const ph = previewCanvas.height;
         previewCtx.fillStyle = '#1A1E1B';
@@ -1488,7 +2218,6 @@
         const dh = vh * scale;
         previewCtx.drawImage(videoEl, (pw - dw) / 2, (ph - dh) / 2, dw, dh);
 
-        // Extract center 40x40 region for PPG
         const sx = Math.max(0, (vw - vw * 0.4) / 2);
         const sy = Math.max(0, (vh - vh * 0.4) / 2);
         sampleCtx.drawImage(videoEl, sx, sy, vw * 0.4, vh * 0.4, 0, 0, 40, 40);
@@ -1505,13 +2234,11 @@
         const gAvg = gSum / pixels;
         const bAvg = bSum / pixels;
 
-        // Finger coverage heuristic: strong red dominance & adequate brightness
         const covered = (rAvg > 75 && rAvg > gAvg * 1.28 && rAvg > bAvg * 1.25);
 
         const now = performance.now();
         rawSamples.push({ t: now, r: rAvg, g: gAvg, covered });
 
-        // Update signal indicator
         const dot = document.getElementById('signalDot');
         const txt = document.getElementById('signalText');
         if (covered) {
@@ -1525,20 +2252,18 @@
           txt.textContent = '指がカメラを覆っていません';
         }
 
-        // High-pass (DC removal) + 3-point low-pass for real-time wave
         const win = Math.min(20, rawSamples.length);
         let meanR = 0;
         for (let i = rawSamples.length - win; i < rawSamples.length; i++) {
           meanR += rawSamples[i].r;
         }
         meanR /= win;
-        const ac = -(rAvg - meanR); // invert so systole points up
+        const ac = -(rAvg - meanR);
         filteredWave.push(ac);
         if (filteredWave.length > 120) filteredWave.shift();
 
         drawWave(filteredWave);
 
-        // Live rough BPM estimate every ~20 frames after 4 sec
         if (rawSamples.length > 90 && rawSamples.length % 20 === 0) {
           const est = analyzePPG(rawSamples, true);
           if (est && est.bpm) {
@@ -1555,7 +2280,6 @@
       const h = waveCanvas.height;
       waveCtx.clearRect(0, 0, w, h);
 
-      // Subtle center line
       waveCtx.strokeStyle = '#E4E1D8';
       waveCtx.lineWidth = 1;
       waveCtx.beginPath();
@@ -1565,7 +2289,6 @@
 
       if (arr.length < 5) return;
 
-      // Smooth 3-point
       const smooth = [];
       for (let i = 0; i < arr.length; i++) {
         const a = arr[Math.max(0, i - 1)];
@@ -1602,7 +2325,6 @@
         reasons.push(`映像フレーム数が不足しています（取得: ${samples.length}フレーム）。計測中に画面を閉じたり映像が止まった可能性があります。`);
       }
 
-      // Discard initial 1.5s settling
       const startT = samples.length ? samples[0].t : 0;
       const valid = samples.filter(s => s.t - startT >= 1500);
       if (valid.length < 60) {
@@ -1617,7 +2339,6 @@
         reasons.push(`指がカメラとライトを十分に覆えていませんでした（カバー率 ${Math.round(coverRatio * 100)}%、65%以上が必要）。`);
       }
 
-      // Bandpass-like filtering: subtract 20-sample moving average, then 3-sample smooth
       const ac = [];
       for (let i = 0; i < valid.length; i++) {
         const sIdx = Math.max(0, i - 10);
@@ -1634,7 +2355,6 @@
         return (a + v + c) / 3;
       });
 
-      // Check flatline
       let minV = Infinity, maxV = -Infinity;
       for (const v of smooth) {
         if (v < minV) minV = v;
@@ -1645,7 +2365,6 @@
         reasons.push('脈波の変化がほとんど検出できませんでした（波形が直線に近い状態）。指を強く押しすぎて血流が止まっている可能性があります。');
       }
 
-      // Adaptive Peak Detection (min distance 320ms => max ~187 BPM)
       const meanAbs = smooth.reduce((acc, v) => acc + Math.abs(v), 0) / smooth.length;
       const threshold = meanAbs * 0.45;
       const peaks = [];
@@ -1664,7 +2383,6 @@
         }
       }
 
-      // Compute IBIs
       const rawIbis = [];
       for (let i = 1; i < peaks.length; i++) {
         const diff = peaks[i] - peaks[i - 1];
@@ -1677,7 +2395,6 @@
         return { ok: false, reasons };
       }
 
-      // Outlier rejection: median ± 25%
       const sortedIbi = [...rawIbis].sort((a, b) => a - b);
       const medianIbi = sortedIbi[Math.floor(sortedIbi.length / 2)];
       const cleanIbis = rawIbis.filter(x => Math.abs(x - medianIbi) / medianIbi <= 0.25);
@@ -1702,17 +2419,10 @@
       }
       const rmssd = Math.round(Math.sqrt(sqDiffSum / Math.max(1, cleanIbis.length - 1)));
 
-      if (bpm < 40 || bpm > 190) {
-        reasons.push(`算出された心拍数（${bpm} BPM）が正常範囲外です。`);
-      }
-      if (rmssd < 5 || rmssd > 200) {
-        reasons.push(`算出されたHRV（${rmssd} ms）が正常範囲外（ノイズ過多）です。`);
-      }
+      if (bpm < 40 || bpm > 190) reasons.push(`算出された心拍数（${bpm} BPM）が正常範囲外です。`);
+      if (rmssd < 5 || rmssd > 200) reasons.push(`算出されたHRV（${rmssd} ms）が正常範囲外（ノイズ過多）です。`);
 
-      if (reasons.length > 0) {
-        return { ok: false, reasons };
-      }
-
+      if (reasons.length > 0) return { ok: false, reasons };
       return { ok: true, bpm, hrv: rmssd, method: 'camera' };
     }
 
@@ -1722,12 +2432,13 @@
       if (!res || !res.ok) {
         showErrorScreen(res ? res.reasons : ['計測データが不足しています。']);
       } else {
+        triggerFeedback('done');
         showDoneScreen(res);
       }
     }
 
     // ==========================================
-    // 4. Tap Measurement (Strict Quality Check)
+    // 5. Tap Measurement (Strict Quality Check)
     // ==========================================
     const TAP_TARGET = 15;
     let tapTimes = [];
@@ -1746,8 +2457,8 @@
       const pad = document.getElementById('tapPadBtn');
       pad.classList.add('pulsing');
       setTimeout(() => pad.classList.remove('pulsing'), 100);
+      if (navigator.vibrate) navigator.vibrate(15);
 
-      // Ignore accidental double-tap < 250ms
       if (tapTimes.length > 0 && now - tapTimes[tapTimes.length - 1] < 250) return;
 
       tapTimes.push(now);
@@ -1792,15 +2503,12 @@
           }
           const rmssd = Math.round(Math.sqrt(sq / Math.max(1, clean.length - 1)));
 
-          if (bpm < 40 || bpm > 190) {
-            reasons.push(`算出された心拍数（${bpm} BPM）が正常範囲外です。`);
-          }
-          if (rmssd < 5 || rmssd > 200) {
-            reasons.push(`算出されたゆらぎ（${rmssd} ms）が大きすぎます。落ち着いて脈に合わせてタップしてください。`);
-          }
+          if (bpm < 40 || bpm > 190) reasons.push(`算出された心拍数（${bpm} BPM）が正常範囲外です。`);
+          if (rmssd < 5 || rmssd > 200) reasons.push(`算出されたゆらぎ（${rmssd} ms）が大きすぎます。落ち着いて脈に合わせてタップしてください。`);
 
           if (reasons.length === 0) {
             resetTapMeasurement();
+            triggerFeedback('done');
             showDoneScreen({ bpm, hrv: rmssd, method: 'tap' });
             return;
           }
@@ -1812,46 +2520,121 @@
     }
 
     // ==========================================
-    // 5. Done / Error Screens & Scoring
+    // 6. Scoring (6 Bands), Sleep Inference & Done Screen
     // ==========================================
     function computeScoreAndType(bpm, hrv) {
-      // HRV contribution (0-70) + resting BPM contribution (0-30)
       const hrvScore = Math.min(70, Math.max(5, Math.round((hrv / 75) * 70)));
       const bpmIdealDiff = Math.abs(bpm - 65);
       const bpmScore = Math.max(5, Math.round(30 - bpmIdealDiff * 0.7));
       const score = Math.min(100, Math.max(15, hrvScore + bpmScore));
-
-      // Balance 0 (Sympathetic) to 100 (Parasympathetic)
       const balance = Math.min(95, Math.max(5, Math.round((hrv / 80) * 65 + ((95 - bpm) / 45) * 35)));
 
+      // 6 detailed score bands
+      let band = 4;
       let typeKey = 'balanced';
-      let typeLabel = '安定・バランス良好';
-      if (score >= 78 && hrv >= 48) {
+      let typeLabel = '安定・標準コンディション';
+
+      if (score >= 85) {
+        band = 6;
         typeKey = 'peak';
-        typeLabel = '絶好調・高い集中状態';
-      } else if (bpm >= 82 && hrv < 35) {
-        typeKey = 'tense';
-        typeLabel = '緊張・交感神経優位';
-      } else if (score < 48 || hrv < 24) {
-        typeKey = 'tired';
-        typeLabel = 'お疲れ・回復が必要';
-      } else if (balance >= 72 && bpm < 62) {
-        typeKey = 'relaxed';
-        typeLabel = 'リラックス・やや眠気';
+        typeLabel = '絶好調・ピーク状態';
+      } else if (score >= 72) {
+        band = 5;
+        typeKey = 'good';
+        typeLabel = '好調・クリアな集中';
+      } else if (score >= 58) {
+        band = 4;
+        typeKey = (balance >= 74 && bpm < 60) ? 'relaxed' : 'balanced';
+        typeLabel = typeKey === 'relaxed' ? '穏やか・ややスロー' : '安定・標準コンディション';
+      } else if (score >= 44) {
+        band = 3;
+        typeKey = (bpm >= 80) ? 'tense' : 'waver';
+        typeLabel = typeKey === 'tense' ? 'やや緊張・交感神経高め' : 'やや揺らぎ・助走が必要';
+      } else if (score >= 30) {
+        band = 2;
+        typeKey = (bpm >= 82) ? 'tense' : 'tired';
+        typeLabel = typeKey === 'tense' ? '強い緊張・ストレス高め' : '疲労サイン・ペースダウン推奨';
+      } else {
+        band = 1;
+        typeKey = 'exhausted';
+        typeLabel = '要回復・休養を最優先';
       }
 
-      return { score, balance, typeKey, typeLabel };
+      return { score, balance, band, typeKey, typeLabel };
     }
+
+    function inferSleepFromLastNight(nowTs) {
+      const lastSleep = [...records].reverse().find(r => r.slot === 'sleep' && r.timestamp < nowTs);
+      if (!lastSleep) return null;
+      const diffHours = (nowTs - lastSleep.timestamp) / (1000 * 60 * 60);
+      if (diffHours >= 2 && diffHours <= 15) {
+        return {
+          sleepHours: Math.round(diffHours * 10) / 10,
+          bedtimeStr: formatTimeHM(lastSleep.timestamp),
+          wakeStr: formatTimeHM(nowTs),
+          bedtimeTs: lastSleep.timestamp
+        };
+      }
+      return null;
+    }
+
+    // Face rating buttons setup
+    document.querySelectorAll('#doneFaceRow .face-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentNightRating = Number(btn.dataset.val);
+        document.querySelectorAll('#doneFaceRow .face-btn').forEach(b => {
+          b.classList.toggle('selected', Number(b.dataset.val) === currentNightRating);
+        });
+      });
+    });
 
     function showDoneScreen(res) {
       pendingResult = res;
+      const now = Date.now();
       document.getElementById('measureMainArea').style.display = 'none';
       document.getElementById('measureErrorScreen').classList.remove('active');
       document.getElementById('measureDoneScreen').classList.add('active');
-      document.getElementById('doneSlotLabel').textContent = `${SLOT_LABELS[currentSlot]} の記録として保存します`;
+
+      const slotDisp = currentSlot === 'study'
+        ? `${getActionObj(currentAction).label}前`
+        : SLOT_LABELS[currentSlot];
+      document.getElementById('doneSlotLabel').textContent = `${slotDisp} の記録として保存します`;
       document.getElementById('doneBpm').textContent = res.bpm;
       document.getElementById('doneHrv').textContent = res.hrv;
       document.getElementById('doneMemoInput').value = '';
+
+      // Morning sleep preview
+      const morningBox = document.getElementById('doneMorningSleepBox');
+      pendingSleepEstimate = null;
+      if (currentSlot === 'morning') {
+        pendingSleepEstimate = inferSleepFromLastNight(now);
+        morningBox.style.display = 'block';
+        if (pendingSleepEstimate) {
+          document.getElementById('doneMorningSleepText').innerHTML =
+            `推定起床：<b>${pendingSleepEstimate.wakeStr}</b> ／ 昨夜（${pendingSleepEstimate.bedtimeStr}）からの推定睡眠：<b>約 ${pendingSleepEstimate.sleepHours} 時間</b>`;
+        } else {
+          document.getElementById('doneMorningSleepText').innerHTML =
+            `推定起床：<b>${formatTimeHM(now)}</b><br><span style="font-size:11.5px; color:var(--text-muted);">※今夜「就寝前」を測ると、明朝から睡眠時間を自動推測します。</span>`;
+        }
+      } else {
+        morningBox.style.display = 'none';
+      }
+
+      // Night reflection box
+      const nightBox = document.getElementById('doneNightBox');
+      if (currentSlot === 'sleep') {
+        nightBox.style.display = 'block';
+        currentNightRating = 3;
+        document.querySelectorAll('#doneFaceRow .face-btn').forEach(b => {
+          b.classList.toggle('selected', Number(b.dataset.val) === 3);
+        });
+        document.getElementById('doneNightChecks').innerHTML = userGoals.map(id => {
+          const a = getActionObj(id);
+          return `<label class="done-check-label"><input type="checkbox" value="${id}" class="night-done-cb">${a.icon} ${a.label}</label>`;
+        }).join('');
+      } else {
+        nightBox.style.display = 'none';
+      }
     }
 
     function showErrorScreen(reasons) {
@@ -1859,8 +2642,7 @@
       document.getElementById('measureMainArea').style.display = 'none';
       document.getElementById('measureDoneScreen').classList.remove('active');
       document.getElementById('measureErrorScreen').classList.add('active');
-      const ul = document.getElementById('errorReasonList');
-      ul.innerHTML = reasons.map(r => `<li>${r}</li>`).join('');
+      document.getElementById('errorReasonList').innerHTML = reasons.map(r => `<li>${r}</li>`).join('');
     }
 
     function backToMeasureMain() {
@@ -1872,20 +2654,28 @@
     document.getElementById('confirmSaveBtn').addEventListener('click', () => {
       if (!pendingResult) return;
       const now = Date.now();
-      const { score, balance, typeKey, typeLabel } = computeScoreAndType(pendingResult.bpm, pendingResult.hrv);
+      const { score, balance, band, typeKey, typeLabel } = computeScoreAndType(pendingResult.bpm, pendingResult.hrv);
       const rec = {
         id: 'rec_' + now,
         timestamp: now,
         date: formatDateKey(new Date(now)),
         slot: currentSlot,
+        actionId: currentSlot === 'study' ? currentAction : null,
         method: pendingResult.method,
         bpm: pendingResult.bpm,
         hrv: pendingResult.hrv,
         score,
         balance,
+        band,
         typeKey,
         typeLabel,
-        memo: document.getElementById('doneMemoInput').value.trim()
+        memo: document.getElementById('doneMemoInput').value.trim(),
+        sleepHours: (currentSlot === 'morning' && pendingSleepEstimate) ? pendingSleepEstimate.sleepHours : null,
+        bedtimeStr: (currentSlot === 'morning' && pendingSleepEstimate) ? pendingSleepEstimate.bedtimeStr : null,
+        doneActions: currentSlot === 'sleep'
+          ? Array.from(document.querySelectorAll('.night-done-cb:checked')).map(c => c.value)
+          : null,
+        rating: currentSlot === 'sleep' ? currentNightRating : null
       };
       records.push(rec);
       saveRecords();
@@ -1899,7 +2689,6 @@
       pendingResult = null;
       backToMeasureMain();
     });
-
     document.getElementById('retryMeasureBtn').addEventListener('click', backToMeasureMain);
     document.getElementById('retryWithTapBtn').addEventListener('click', () => {
       backToMeasureMain();
@@ -1907,62 +2696,605 @@
     });
 
     // ==========================================
-    // 6. Result View & Practical Insights
+    // 7. 6-Band Concrete & Practical Advice Engine (<20s Read)
     // ==========================================
-    function getAdvice(slot, typeKey) {
-      const map = {
-        peak: {
-          study: slot === 'sleep'
-            ? '頭が冴えている状態です。今から新しい暗記や難問を解くと交感神経が上がってしまうため、勉強は切り上げて翌朝に回すのが最も効率的です。'
-            : '思考力と集中力が非常に高い状態です。最も難しい問題、数学・記述対策、過去問演習など「負荷の高い勉強」を今すぐ25〜50分一気に進めましょう。',
-          action: slot === 'sleep'
-            ? 'スマホを置いて照明を落とし、3分間の深呼吸で入眠スイッチを入れましょう。'
-            : '余計な準備を省き、集中勉強タイマーを使ってすぐに1セット目に入りましょう。',
-          life: '水分をしっかり摂り、集中が切れる前に5〜10分の小休憩を挟むと好調を夕方まで維持できます。',
-          cares: slot === 'sleep' ? ['breath', 'meditation'] : ['focus']
+    const ACTION_ADVICE_6 = {
+      study: {
+        6: {
+          body: '思考のキレが最高潮です。今こそ最も頭を使う単元・初見の難問・記述問題に50分一気に挑むゴールデンタイム。',
+          ex: '具体例：スマホを別室に置き、過去問や数学の応用を「50分計測→10分休憩」で1セット解き切る。',
+          support: '準備運動は不要です。集中タイマーを押して10秒以内に1問目を始めましょう。',
+          cares: ['focus']
         },
-        balanced: {
-          study: slot === 'sleep'
-            ? '落ち着いた良い状態です。寝る前の10分だけ「暗記カードの軽い見直し」をすると睡眠中に記憶が定着しやすくなります。'
-            : '安定したコンディションです。インプット（講義・参考書）とアウトプット（問題演習）をバランスよく進められます。まずは25分タイマーでリズムを作りましょう。',
-          action: slot === 'sleep'
-            ? '軽いストレッチか3分の瞑想で1日の思考を整理しましょう。'
-            : '机の上を片付けてから、集中勉強タイマーで最初の25分をスタートしましょう。',
-          life: 'カフェインは午後14時頃までに留め、夜は湯船に浸かると明日の朝も高いスコアを維持できます。',
-          cares: slot === 'sleep' ? ['meditation'] : ['focus', 'breath']
+        5: {
+          body: '集中力と落ち着きのバランスが抜群です。新しい範囲の理解（インプット）と問題演習（アウトプット）のセットが最も定着します。',
+          ex: '具体例：参考書を15分読んで要点を掴んだら、すぐ対応する例題を25分自力で解く。',
+          support: '机の上から不要な物を1つどけてから、25分タイマーでリズムを作りましょう。',
+          cares: ['focus']
         },
-        tense: {
-          study: slot === 'sleep'
-            ? '交感神経が高ぶったままです。このまま布団に入っても眠りが浅くなるため、勉強は完全に終了してください。'
-            : '焦りや緊張で視野が狭くなりやすい状態です。いきなり難問に挑まず、まずは単純な計算や単語チェックなど「手を動かす作業」から入ると落ち着きます。',
-          action: 'まずは4-7-8深呼吸か短い瞑想で、高ぶった心拍を落としてから机に向かいましょう。',
-          life: 'カフェイン（コーヒー・エナジードリンク）は今は控え、温かい飲み物や白湯を選んでください。肩の力を抜く意識が有効です。',
+        4: {
+          body: '安定した標準状態です。最初から重い難問に入ると失速しやすいので、手を動かして脳を温めてから本題へ。',
+          ex: '具体例：最初の5分で英単語15個や計算ドリルをサクッと解き、勢いがついたら本命の教科を25分進める。',
+          support: '呼吸を3回整えてから25分タイマーを回すと、スムーズに没頭できます。',
+          cares: ['focus', 'breath']
+        },
+        3: {
+          body: '自律神経が少し揺らいでおり、いきなり難問を見ると拒否反応が出やすい状態。ハードルを極限まで下げて助走をつけましょう。',
+          ex: '具体例：ペンを持たず「昨日のノートや解説を5分パラパラ眺めるだけ」でOK。乗ってきたら基本問題を3問だけ解く。',
+          support: '始める前に3分だけ目のリセットかジャーナリングで頭の雑念を外に出しましょう。',
+          cares: ['eye', 'journal', 'breath']
+        },
+        2: {
+          body: '疲労または強い緊張で記憶の定着効率が落ちています。新しい単元は避け、負担の軽い「確認・聴く系」に切り替えを。',
+          ex: '具体例：15分だけリスニング音声や解説動画を聞き流す、または赤シートで覚えている単語だけ確認して15分で区切る。',
+          support: '無理に机に向かうより、先に3分の筋弛緩法か4-7-8深呼吸で緊張を落とす方が結果的に進みます。',
+          cares: ['pmr', 'breath', 'nap']
+        },
+        1: {
+          body: '脳のバッテリーが限界に近いサインです。今無理に詰め込んでも翌日に残らないため、戦略的に回復を優先してください。',
+          ex: '具体例：今日は「15分のパワーナップ」を最優先。起きた後にどうしても必要なら、単語帳を10分見るだけで切り上げる。',
+          support: 'まずは15分目を閉じて脳を休めるか、サウンドスケープで何もしない3分を作りましょう。',
+          cares: ['nap', 'soundscape']
+        }
+      },
+      workout: {
+        6: {
+          body: '回復度・神経のキレともに最高です。高重量への挑戦や、メイン種目の限界＋1回を狙うのに絶好のコンディション。',
+          ex: '具体例：スクワットやベンチプレスなど多関節種目から入り、インターバル2〜3分でしっかり追い込む（40〜60分）。',
+          support: '軽く関節を回したらそのままスタート。水分だけ手元に用意しましょう。',
+          cares: ['focus']
+        },
+        5: {
+          body: '筋出力もフォームの安定感も高い好調日。予定通りのメニューを丁寧なフルレンジでやり切れます。',
+          ex: '具体例：メイン3種目×3セットを「下ろす動作を3秒かけて」行い、効かせる質を最大化する。',
+          support: '1分の切り替えスイッチで背伸びと水分補給をしてから入ると出力が上がります。',
+          cares: ['switch', 'focus']
+        },
+        4: {
+          body: '標準的な体調です。最初から最大重量に挑まず、入念なアップで心拍を徐々に上げればしっかり鍛えられます。',
+          ex: '具体例：軽めの重量で15回×2セットのアップをしてから、中重量・10〜12回×3セットの王道メニューへ。',
+          support: '背伸びと深呼吸で胸郭を広げてから始めると、フォームが安定します。',
+          cares: ['switch']
+        },
+        3: {
+          body: '少し張り詰め気味か、体が重く感じやすい状態。重量にこだわらず「フォーム練習・パンプ重視」に切り替えると怪我を防げます。',
+          ex: '具体例：いつもの7〜8割の重さで12〜15回をゆっくり実施。種目数を1つ減らして25分でスッキリ終える。',
+          support: 'トレーニング前に3分・筋弛緩法で肩と腰の余計な力みを抜いておきましょう。',
+          cares: ['pmr', 'switch']
+        },
+        2: {
+          body: '疲労やストレスが蓄積しており、高強度だと自律神経がさらに乱れます。自重トレや体幹・モビリティ中心に落とすのが賢明。',
+          ex: '具体例：プランク30秒×3・ヒップリフト・自重スクワットなど、息が上がりすぎないメニューを20分で終える。',
+          support: '始める前に4-7-8深呼吸で心拍を落ち着け、終わったら早めに湯船で回復させましょう。',
+          cares: ['breath', 'pmr']
+        },
+        1: {
+          body: 'オーバートレーニング手前の休養サイン。今日は「休むことも筋トレの一部」と割り切る方が筋肥大にもプラスです。',
+          ex: '具体例：ウエイトは休みにし、フォームローラーや股関節の静的ストレッチを20分だけ行って血流を促す。',
+          support: 'まずは15分のパワーナップか深い呼吸で副交感神経を回復させましょう。',
+          cares: ['nap', 'breath']
+        }
+      },
+      sports: {
+        6: {
+          body: '反応速度と判断力が冴えわたっています。対人戦・試合形式・スピード系の高強度メニューでベストが出やすい日。',
+          ex: '具体例：10分の動的アップ後、実践形式やダッシュ系など最も強度の高い練習を前半30分に集中させる。',
+          support: 'そのままフィールドへ。呼吸を深く保ちながら楽しみましょう。',
+          cares: ['focus']
+        },
+        5: {
+          body: '心身の調和が取れており、新しい技術の習得やフォーム修正が体に染み込みやすい好調コンディションです。',
+          ex: '具体例：基礎ドリルを15分丁寧に行い、課題にしている1つの動きを意識しながらゲーム形式へつなぐ。',
+          support: '1分の切り替えスイッチで水分と視界を整えてから入ると入りが良くなります。',
+          cares: ['switch']
+        },
+        4: {
+          body: '安定した状態です。序盤の10分でしっかり汗ばむまでアップできれば、中盤からスムーズに動けます。',
+          ex: '具体例：ジョグ＋動的ストレッチを10分長めに取り、リズム系ドリル→実践の順で段階的に強度を上げる。',
+          support: '深呼吸で肩の力を抜いておくと、最初から力みのない動きができます。',
+          cares: ['breath', 'switch']
+        },
+        3: {
+          body: '少し力みや判断の遅れが出やすい状態。いきなり全力で走らず、基礎技術やパス・フォーム確認など精度重視で入りましょう。',
+          ex: '具体例：最初の15分は「6割の力感」で基礎練に徹し、体のキレが戻ってきたら強度を上げる。',
+          support: '開始前に目のリセットか筋弛緩法で、視野の狭さと肩のこわばりをほぐしましょう。',
+          cares: ['eye', 'pmr']
+        },
+        2: {
+          body: '疲労が溜まっており、切り返しや着地での怪我リスクが上がっています。戦術確認や軽いスキル練習に留めるのがプロ的判断。',
+          ex: '具体例：激しい対人は控え、動画でフォーム確認＋軽めのシュート・パス・体幹ケアを20〜30分で切り上げる。',
+          support: '練習前に4-7-8深呼吸で高ぶった交感神経を鎮め、終わったら念入りにクールダウンを。',
+          cares: ['breath', 'pmr']
+        },
+        1: {
+          body: 'コンディションが大きく低下しています。強行すると故障やスランプの原因になるため、アクティブレストへ切り替えを。',
+          ex: '具体例：激しい運動はお休みし、20分の軽いウォーキング＋ストレッチ、または戦術ノート整理だけに留める。',
+          support: '15分横になって休むか、サウンドスケープで神経の疲れを抜いてください。',
+          cares: ['nap', 'soundscape']
+        }
+      },
+      reading: {
+        6: {
+          body: '読解力と記憶力が最高に澄んでいます。専門書・難解なビジネス書・長編小説など歯ごたえのある一冊を進める好機です。',
+          ex: '具体例：スマホを遠ざけ、気になった一文に付箋を貼りながら30〜45分じっくり読み込む。',
+          support: '集中タイマーをセットして、本の世界へそのまま没入しましょう。',
+          cares: ['focus']
+        },
+        5: {
+          body: '集中とリラックスのバランスが良く、内容がスッと頭に入ってきます。学びをメモしながらの読書が効果的。',
+          ex: '具体例：1章読み終えるごとに「一番心に残った1行」だけメモに残しながら25〜30分読む。',
+          support: '自然音（雨や焚き火）を小さく流すと、さらに心地よく集中できます。',
+          cares: ['focus', 'soundscape']
+        },
+        4: {
+          body: '穏やかな状態です。最初から飛ばしすぎず、目次や見出しを眺めて「今日知りたい1テーマ」を絞ると集中が続きます。',
+          ex: '具体例：目次から面白そうな1章だけ選び、温かい飲み物を用意して20分タイマーで読む。',
+          support: '目を一度閉じて深呼吸してからページを開くと、文字が追いやすくなります。',
+          cares: ['breath', 'focus']
+        },
+        3: {
+          body: '頭が少し散らかっており、文字を目で追っても内容が滑りやすい状態。読みやすいエッセイや図解多めの本が最適です。',
+          ex: '具体例：まずは「5分・3ページだけ読む」と決めてスタート。難しい本なら解説図や太字だけを拾い読みする。',
+          support: '読む前に3分の目のリセットかジャーナリングで頭の中を空にすると、吸収力が戻ります。',
+          cares: ['eye', 'journal']
+        },
+        2: {
+          body: '目と脳の疲労サイン。細かい活字を追うとさらに疲れるため、軽い読書かオーディオブック・パラパラ眺める読書へ。',
+          ex: '具体例：文字の少ない写真集・エッセイ・漫画、または以前読んで好きだった章の再読を15〜20分ゆったり楽しむ。',
+          support: '先に目のリセット（3分）をして視神経を休ませてから開くと、ずっと楽に読めます。',
+          cares: ['eye', 'soundscape']
+        },
+        1: {
+          body: '脳が情報処理に疲れています。今はインプットをお休みして、目を休めることが一番の近道です。',
+          ex: '具体例：本は枕元に置くだけにして、15分のパワーナップか音声朗読を目を閉じて聴くだけに切り替えましょう。',
+          support: 'パワーナップまたはサウンドスケープで、脳のオーバーヒートを冷ましてください。',
+          cares: ['nap', 'soundscape']
+        }
+      },
+      walk: {
+        6: {
+          body: 'エネルギー満タンの状態。少し早歩きのリズムウォーキングでセロトニンを活性化させると、1日の創造性が跳ね上がります。',
+          ex: '具体例：いつもより1駅先や初めての道を、腕を大きく振って25〜30分テンポよく歩く。',
+          support: 'スマホはポケットにしまい、景色と足の接地感を感じて歩いてみましょう。',
+          cares: ['focus']
+        },
+        5: {
+          body: '心身が整っており、散歩が最高のアイデア出しタイムになります。自然の緑や空を見ながら歩くと頭がさらに澄みます。',
+          ex: '具体例：公園や川沿いのルートを選び、最初の10分は深呼吸、後半は考え事の整理をしながら20〜30分歩く。',
+          support: '歩き出す前に水を一口飲み、背筋を伸ばして出発しましょう。',
+          cares: ['switch']
+        },
+        4: {
+          body: '程よいコンディション。一定のテンポ（1秒に2歩くらい）で20分歩くと、自律神経のバランスがさらに安定します。',
+          ex: '具体例：イヤホンを外して鳥の声や風の音を聞きながら、近所の緑が多いコースを20分ぐるっと回る。',
+          support: '帰ってきたら3分だけジャーナリングで浮かんだ考えを書き留めるとスッキリします。',
+          cares: ['journal']
+        },
+        3: {
+          body: '少し張り詰め気味か、頭がモヤモヤしやすい状態。「遠くの空や木々を見る散歩」で視覚と神経をほぐしましょう。',
+          ex: '具体例：スマホを絶対に見ないと決め、視線を水平より少し上げてゆっくり20分歩く。途中でベンチに3分座るのも◎。',
+          support: '出発前に4-7-8深呼吸を1回行うと、呼吸と歩調が合いやすくなります。',
+          cares: ['breath', 'eye']
+        },
+        2: {
+          body: 'お疲れサインが出ています。運動目的の早歩きは避け、「日光を浴びてぼーっとする」癒やし散歩に切り替えを。',
+          ex: '具体例：お気に入りの飲み物を片手に、15〜20分ダラダラ歩く。公園のベンチで5分空を眺めるだけでも十分回復します。',
+          support: '歩き出す前に肩の力を抜く筋弛緩法を少しやると、体が軽くなります。',
+          cares: ['pmr', 'soundscape']
+        },
+        1: {
+          body: '疲労がかなり強いため、長距離の散歩は控えめに。外の空気を吸うだけでも自律神経には大きな効果があります。',
+          ex: '具体例：家の周りを5〜10分ゆっくり一周するか、ベランダ・窓際で日光を浴びながら深呼吸して早めに休む。',
+          support: '帰宅したら15分のパワーナップでしっかり体を回復させてください。',
+          cares: ['nap', 'breath']
+        }
+      },
+      bath: {
+        6: {
+          body: '回復力が高く温冷刺激に強い状態。サウナや少し長めの入浴で血流を一気に巡らせると、極上の「ととのい」を味わえます。',
+          ex: '具体例：39〜40℃の湯船に15分浸かる、またはサウナ8分→水風呂1分→外気浴8分を2〜3セット（水分補給を忘れずに）。',
+          support: '入浴後に3分の瞑想やサウンドスケープを挟むと、至福の余韻が続きます。',
+          cares: ['meditation', 'soundscape']
+        },
+        5: {
+          body: '良いリズムです。就寝90分前を目安に湯船へ浸かると、深部体温がスムーズに下がって睡眠の質が跳ね上がります。',
+          ex: '具体例：40℃のお湯に肩まで15分浸かり、湯船の中でゆっくり息を吐く。上がったらコップ1杯の水を飲む。',
+          support: 'お風呂の照明を少し落とすか、脱衣所で自然音を流しておくと最高です。',
+          cares: ['soundscape', 'breath']
+        },
+        4: {
+          body: '標準的なコンディション。熱すぎないお湯で副交感神経をじっくり引き上げる「ぬるめ長め」が最も整います。',
+          ex: '具体例：38〜40℃のお湯に15〜20分。スマホは持ち込まず、首の後ろを温かいタオルで温める。',
+          support: '入浴前に3分ジャーナリングで今日のモヤモヤを吐き出してから入ると、より深く癒やされます。',
+          cares: ['journal', 'breath']
+        },
+        3: {
+          body: '交感神経が少し高ぶっています。熱いお湯（42℃以上）や長すぎるサウナは逆効果なので、ぬるめのお湯で鎮静を。',
+          ex: '具体例：38〜39℃のぬるま湯に15分浸かり、湯船で「4秒吸って8秒吐く」ゆっくり呼吸を5回繰り返す。',
+          support: '入浴前に4-7-8深呼吸か筋弛緩法で肩の緊張を少し緩めておくと、のぼせにくくなります。',
+          cares: ['breath', 'pmr']
+        },
+        2: {
+          body: '疲れやストレスが溜まっています。サウナや交代浴は体に負担が大きいので、静かな湯船でほっと一息つくのがベスト。',
+          ex: '具体例：38〜39℃で10〜15分だけ首まで浸かり、好きな香り（入浴剤など）を楽しむ。上がったらすぐ保湿して休む。',
+          support: '湯上がりにサウンドスケープを聴きながら、スマホを見ずにゆっくり水分補給しましょう。',
+          cares: ['soundscape', 'eye']
+        },
+        1: {
+          body: '体力がかなり低下しているため、長風呂やサウナはのぼせ・だるさの原因になります。短時間で温まるケアに留めてください。',
+          ex: '具体例：ぬるめの湯船に5〜8分だけサッと浸かる、または熱めのシャワーを首の後ろと足首に3分当ててすぐ布団へ。',
+          support: '温まったらそのまま深い呼吸で早めに就寝準備に入りましょう。',
           cares: ['breath', 'meditation']
+        }
+      },
+      stretch: {
+        6: {
+          body: '体の巡りがとても良好です。可動域を広げるダイナミックなヨガや、普段硬い股関節・胸椎の深掘りに絶好のタイミング。',
+          ex: '具体例：太陽礼拝などのフロー系ヨガを20〜30分、呼吸と動きを連動させながらしっかり伸ばす。',
+          support: '自然音をBGMにして、25分タイマーで気持ちよく体を動かしましょう。',
+          cares: ['focus', 'soundscape']
         },
-        tired: {
-          study: slot === 'sleep'
-            ? '疲労が溜まっています。今夜は1分でも早く寝ることが明日以降の勉強効率を最大化する一番の近道です。'
-            : '脳のパフォーマンスが落ちているサインです。長時間の暗記や新しい単元は効率が悪いため、音声学習や復習など負荷の低いメニューに切り替えましょう。',
-          action: slot === 'sleep'
-            ? '画面を閉じ、部屋を暗くしてすぐ就寝準備に入りましょう。'
-            : '無理に続けるより、15〜20分のパワーナップ（昼寝）を挟んだ方がその後の集中力が大きく回復します。',
-          life: '今日は予定を詰め込みすぎず、早めに切り上げて7時間以上の睡眠を確保することを最優先にしてください。',
-          cares: slot === 'sleep' ? ['breath'] : ['nap', 'breath']
+        5: {
+          body: '体への意識が向けやすい好調状態。姿勢の土台となる「股関節・肩甲骨・背骨」を丁寧にほぐすと翌日の動きが変わります。',
+          ex: '具体例：1ポーズ40秒キープで、胸を開く・前屈・ねじりの順に20分じっくり取り組む。',
+          support: '呼吸を止めないよう、最初に深呼吸ガイドで吐くリズムを掴んでおくと効果倍増です。',
+          cares: ['breath']
         },
-        relaxed: {
-          study: slot === 'sleep'
-            ? '副交感神経がしっかり働いており、入眠に最適な状態です。このままスムーズに眠りにつきましょう。'
-            : 'リラックスしていますが、やや眠気やだるさが出やすい状態です。最初は音読や書き取りなど、体を少し動かす勉強で脳を目覚めさせましょう。',
-          action: slot === 'sleep'
-            ? 'スマホを置いてそのまま就寝しましょう。'
-            : 'コップ1杯の水を飲んで背伸びをし、25分の集中タイマーでエンジンをかけましょう。眠気が強いなら15分だけ昼寝を。',
-          life: '明るい場所（自然光の下）で過ごし、適度に立ち上がって血流を促すと覚醒度がちょうど良く整います。',
-          cares: slot === 'sleep' ? ['meditation'] : ['focus', 'nap']
+        4: {
+          body: '安定した状態。痛気持ちいい手前で止めて「吐く息で3ミリ深く沈む」意識を持つと、自律神経まで一気に整います。',
+          ex: '具体例：首・肩回し→キャット＆カウ→開脚前屈→仰向けのねじりの流れで20分ゆっくり行う。',
+          support: '終わった後に3分のマインドフルネス瞑想をつなげると、心まで静かになります。',
+          cares: ['meditation', 'breath']
+        },
+        3: {
+          body: '体に無意識の力みが残りやすい状態。いきなりグイグイ伸ばすより、まず力を入れて抜く動作を挟むと一気に緩みます。',
+          ex: '具体例：最初に肩や足に5秒ギュッと力を入れてストンと脱力してから、仰向け中心の優しいストレッチを20分行う。',
+          support: '始める前に「3分・筋弛緩法」を挟むと、ストレッチの伸び方が驚くほど変わります。',
+          cares: ['pmr', 'breath']
+        },
+        2: {
+          body: '疲労感や緊張が強めです。立位のヨガはお休みし、床やベッドの上でゴロゴロしながらできる脱力系ストレッチが最適。',
+          ex: '具体例：仰向けで膝を抱える・チャイルドポーズ・足首回しなど、重力を味方につけるポーズを15〜20分ゆったり行う。',
+          support: '目のリセット（3分）や自然音を合わせると、副交感神経がぐっと優位になります。',
+          cares: ['eye', 'soundscape']
+        },
+        1: {
+          body: '休養優先のコンディション。無理に伸ばそうとせず、布団の上で呼吸に合わせて体を少し揺らすだけで十分です。',
+          ex: '具体例：仰向けで大の字になり、手足をブラブラ1分揺らしたあと、お腹に手を当てて5分だけ腹式呼吸をする。',
+          support: 'そのまま15分のパワーナップか瞑想で心身を完全に休ませてください。',
+          cares: ['nap', 'meditation']
+        }
+      },
+      detox: {
+        6: {
+          body: '脳がクリアな好調日。ここでスマホから離れると、普段思いつかない深い発想や充実したリアル時間が手に入ります。',
+          ex: '具体例：スマホを機内モードにして別室に置き、30〜60分間、紙のノートでやりたいことリストや考えを整理する。',
+          support: 'タイマーだけセットしたら画面を伏せて、アナログな時間を満喫しましょう。',
+          cares: ['focus', 'journal']
+        },
+        5: {
+          body: '良いリズムが保てています。通知を切って「受け身の情報」を遮断すると、夜の睡眠と明日の集中力がさらに上がります。',
+          ex: '具体例：通知を全オフにして30分間スマホを視界から消し、お茶を淹れる・音楽を聴く・片付けなど五感を使う時間に充てる。',
+          support: '始める前に3分ジャーナリングで今気になっている用事を紙に書き出すと、スマホを見ずに済みます。',
+          cares: ['journal', 'soundscape']
+        },
+        4: {
+          body: '標準的な状態。ついSNSを無意識に開いてしまう前に、物理的にスマホとの距離を作るのが一番効果的です。',
+          ex: '具体例：スマホを充電ケーブルに繋いで手の届かない棚に置き、20〜30分は「何もしない」か読書・散歩に充てる。',
+          support: '手持ち無沙汰になったら、サウンドスケープか4-7-8深呼吸で落ち着きましょう。',
+          cares: ['soundscape', 'breath']
+        },
+        3: {
+          body: '情報過多や通知ストレスで神経が少しザワついています。まさにデジタルデトックスが最も効くタイミングです。',
+          ex: '具体例：まず画面をモノクロ設定またはおやすみモードにし、30分間SNS・動画を完全遮断して目を閉じて深呼吸する。',
+          support: '最初に「目のリセット（3分）」を行うと、画面を見たい衝動がスッと収まります。',
+          cares: ['eye', 'breath']
+        },
+        2: {
+          body: '脳と視覚がかなり疲れています。このまま画面を見続けると睡眠の質も急落するため、今すぐ強制オフラインにしましょう。',
+          ex: '具体例：スマホを裏返して最低20〜30分は画面を見ない。温かい蒸しタオルで目を温めながら、ただぼーっと過ごす。',
+          support: '目のリセット（3分）と自然音で、過剰な光と情報の刺激を洗い流しましょう。',
+          cares: ['eye', 'soundscape', 'pmr']
+        },
+        1: {
+          body: '脳疲労がピークです。今すぐすべてのデジタル機器から離れ、五感への刺激を最小限にして休む必要があります。',
+          ex: '具体例：スマホを離れた場所に置き、部屋の照明を落として15〜20分目を閉じる（寝てしまってもOK）。',
+          support: 'パワーナップかサウンドスケープだけ起動して、あとは画面を見ずに目を閉じてください。',
+          cares: ['nap', 'soundscape']
+        }
+      },
+      hobby: {
+        6: {
+          body: '創造性と集中力がピークです。新しい構想の立ち上げや、一番こだわって作り込みたい山場の作業に没頭できる日。',
+          ex: '具体例：50分タイマーをセットし、細かい修正は後回しにしてアイデアや作品を一気に形にする。',
+          support: 'お気に入りの自然音を流しながら、集中タイマーで没頭モードへ入りましょう。',
+          cares: ['focus', 'soundscape']
+        },
+        5: {
+          body: '心穏やかで手が動きやすい好調日。技術を磨く練習と、純粋に楽しむ制作のどちらも心地よく進められます。',
+          ex: '具体例：最初の10分でインスピレーション集めや基礎練をしてから、25〜40分の制作タイムに入る。',
+          support: '集中タイマーで区切りながら進めると、充実感がぐっと高まります。',
+          cares: ['focus']
+        },
+        4: {
+          body: '安定した状態。完璧を目指すと手が止まりやすいので、「まずは試作・ラフを1つ作る」つもりで気軽に始めましょう。',
+          ex: '具体例：20分タイマーをかけて「出来は60点でOK」と決め、手を止めずに最後まで1周仕上げてみる。',
+          support: '始める前に3分ジャーナリングで「今日作りたいイメージ」を箇条書きにすると迷いません。',
+          cares: ['journal', 'focus']
+        },
+        3: {
+          body: '少し頭が硬くなりやすい状態。ゼロからひねり出すより、好きな作品の鑑賞や単純な手を動かす工程から入るのが吉。',
+          ex: '具体例：最初の10分は素材整理・塗り・基礎フレーズの反復など「考えなくていい作業」から入ってエンジンをかける。',
+          support: '3分の目のリセットか深呼吸で肩の力を抜くと、発想が柔らかくなります。',
+          cares: ['eye', 'breath']
+        },
+        2: {
+          body: '疲れ気味なので「うまく作ろう」と力むとストレスになります。評価を完全に忘れて、純粋に癒やされる遊び方にシフトを。',
+          ex: '具体例：完成を目指さず、好きな色や音・パーツを15〜20分気ままに触って遊ぶだけで切り上げる。',
+          support: '先に筋弛緩法かサウンドスケープでリラックスしてから触ると、楽しさが戻ります。',
+          cares: ['pmr', 'soundscape']
+        },
+        1: {
+          body: 'エネルギーが枯渇しているため、創作のアウトプットは一時お休み。休むことが次の良い作品のインプットになります。',
+          ex: '具体例：制作は明日に回し、今日は15分目を閉じて休むか、好きな音楽を聴いてぼーっとするだけでOK。',
+          support: 'パワーナップで脳をリフレッシュさせてから、余裕があれば再開しましょう。',
+          cares: ['nap', 'soundscape']
+        }
+      },
+      cleaning: {
+        6: {
+          body: '行動力と判断力が最高です。普段後回しにしていたクローゼット・棚の奥・不要品の断捨離まで一気に片付きます。',
+          ex: '具体例：25分タイマーをセットし、収納1箇所の中身を全部出して「要る・要らない」をテンポよく仕分ける。',
+          support: 'タイマーを回してゲーム感覚で一気に仕上げましょう！',
+          cares: ['focus']
+        },
+        5: {
+          body: '頭がクリアなので、整理整頓の効率が非常に高い状態。勉強や作業の拠点（机・床）を整えると今後の集中力も上がります。',
+          ex: '具体例：「ゴミを捨てる→物を定位置に戻す→拭き掃除」の3ステップで20〜30分、部屋全体をリセットする。',
+          support: '1分の切り替えスイッチで水を飲んでから始めると、テンポよく進みます。',
+          cares: ['switch', 'focus']
+        },
+        4: {
+          body: '標準的なコンディション。部屋全部をやろうとすると疲れるので、「エリアを1つだけ」決めてやり切るのがコツです。',
+          ex: '具体例：今日は「机の上と床の半径1mだけ」と決め、20分タイマーでピカピカにして達成感を得る。',
+          support: '自然音をBGMにすると、単調な片付けが心地よい瞑想時間になります。',
+          cares: ['focus', 'soundscape']
+        },
+        3: {
+          body: '少し億劫に感じやすい状態。判断が必要な断捨離は避け、「ゴミ袋に明らかなゴミを入れる」など機械的な動きから入りましょう。',
+          ex: '具体例：まず5分だけ「ゴミと洗濯物を集める」だけやる。体が動いてきたら机の上をサッと拭いて20分で終了。',
+          support: '1分の切り替えスイッチで大きく背伸びしてから立ち上がると、最初の一歩が軽くなります。',
+          cares: ['switch', 'breath']
+        },
+        2: {
+          body: 'お疲れサインが出ています。大掃除は体力を奪うため、視覚ノイズが一番減る「平らな面を1つ空ける」だけに絞りましょう。',
+          ex: '具体例：机の上やベッドの上の物をカゴ1つにまとめて視界をスッキリさせるだけ（10〜15分）。それだけで心が軽くなります。',
+          support: '終わった後に4-7-8深呼吸で、スッキリした空気をゆっくり味わいましょう。',
+          cares: ['breath', 'pmr']
+        },
+        1: {
+          body: '今は片付けよりも自分の回復が最優先です。散らかりを気にして自分を責めず、最小限のケアだけで休んでください。',
+          ex: '具体例：ペットボトルやゴミを3つだけゴミ箱に入れたら合格！あとは15分横になって休む。',
+          support: 'パワーナップで体力を少し戻してから、必要なら明日ゆっくり片付けましょう。',
+          cares: ['nap', 'soundscape']
+        }
+      },
+      cooking: {
+        6: {
+          body: '段取り力と集中力が抜群です。手の込んだ新レシピへの挑戦や、数日分の作り置きを一気に仕込むのに最高のタイミング。',
+          ex: '具体例：メイン1品＋副菜2品の同時進行や、週末用の作り置きを30〜45分でリズミカルに仕上げる。',
+          support: '自然音を少し流しながら、五感を使って料理を楽しんでください。',
+          cares: ['focus', 'soundscape']
+        },
+        5: {
+          body: '心の余裕があり、包丁の音や香りが良い気分転換になります。栄養バランスの良い一汁二菜がスムーズに作れます。',
+          ex: '具体例：まず野菜を全部切って並べてから火にかける段取りで、25〜30分でお気に入りの定食スタイルを作る。',
+          support: 'キッチンに立つ前にコップ1杯の水を飲んでスタートしましょう。',
+          cares: ['switch']
+        },
+        4: {
+          body: '安定した状態。レシピを何個も見るより、作り慣れた定番メニューに1品だけ野菜を足すくらいが心地よく作れます。',
+          ex: '具体例：フライパン1つでできる炒め物や具だくさんスープを20分で作り、温かいうちにゆっくり味わう。',
+          support: '料理中、食材の香りや湯気に意識を向けると、良いマインドフルネスになります。',
+          cares: ['breath']
+        },
+        3: {
+          body: '少し疲れや焦りが出やすい状態。洗い物が増えると負担になるため、ワンパン・レンジ活用の時短メニューがベストです。',
+          ex: '具体例：鍋1つで済む具だくさん味噌汁＋卵かけご飯、または耐熱容器でレンチン蒸し料理を15〜20分でサッと仕上げる。',
+          support: 'キッチンに立つ前に4-7-8深呼吸を1回入れると、慌てず落ち着いて作れます。',
+          cares: ['breath', 'pmr']
+        },
+        2: {
+          body: '疲労が溜まっているサイン。頑張って何品も作ると食事前に力尽きてしまうため、「温かくて消化に良い1品」に割り切りを。',
+          ex: '具体例：カット野菜＋冷凍うどん・雑炊・鍋など、包丁をほとんど使わない10〜15分の癒やしメニューにする。',
+          support: '食べた後はスマホを置き、目のリセットや自然音で胃腸と神経を休ませましょう。',
+          cares: ['eye', 'soundscape']
+        },
+        1: {
+          body: '自炊を頑張るエネルギーが残っていません。今日は「無理せず買って済ませる・温めるだけ」を自分に許してください。',
+          ex: '具体例：レトルトのおかゆ・スープ・お惣菜に頼り、温かい飲み物を添えるだけで100点。食後はすぐ休養を。',
+          support: 'まずは15分横になって休むか、深呼吸で体を労わってあげてください。',
+          cares: ['nap', 'breath']
+        }
+      },
+      skill: {
+        6: {
+          body: '理解力と応用力が最高潮。模擬試験・実践コーディング・英会話など「本番レベルの実践アウトプット」で一気に実力が伸びます。',
+          ex: '具体例：時間を計って模擬テストを1回分通しで解く、または解説を見ずに実践課題を50分集中して組み上げる。',
+          support: '集中タイマー（50分）をすぐ起動して、ディープワークに入りましょう。',
+          cares: ['focus']
+        },
+        5: {
+          body: '思考がクリアで知識が構造化しやすい好調日。新しい章の学習と、自分の言葉でまとめる作業の相性が抜群です。',
+          ex: '具体例：教材を20分進めたあと、テキストを閉じて「学んだ要点3つ」を5分でノートに書き出す。',
+          support: '25分タイマーを2セット回すペースが最も効率的です。',
+          cares: ['focus']
+        },
+        4: {
+          body: '標準的な安定状態。まずは前回間違えたポイントの復習から入ると、記憶が呼び起こされてスムーズに本題へ乗れます。',
+          ex: '具体例：最初の5分で前回のミス問題を3問だけ解き直し、そのまま新単元の演習を25分進める。',
+          support: '深呼吸で一度頭を切り替えてから、25分タイマーを始めましょう。',
+          cares: ['focus', 'breath']
+        },
+        3: {
+          body: '少し集中が散りやすい状態。分厚いテキストを開くと気が重くなるため、「1問だけ・動画1本だけ」の超スモールステップで。',
+          ex: '具体例：まずは5〜10分の短い講義動画を1本見るだけ、または過去問アプリを5問だけ解くところからスタート。',
+          support: '学習前に3分ジャーナリングで今気になっている雑事を書き出すと、頭がスッキリします。',
+          cares: ['journal', 'eye']
+        },
+        2: {
+          body: '疲労や緊張で新しい概念の理解に時間がかかりやすい状態。手を動かす演習より「耳で聴く・眺める復習」が実用的です。',
+          ex: '具体例：用語集やまとめノートを15分パラパラ眺める、または解説音声を倍速なしで聴くだけにして早めに切り上げる。',
+          support: '始める前に3分・筋弛緩法か4-7-8深呼吸で、焦りと肩の力みを落としておきましょう。',
+          cares: ['pmr', 'breath', 'nap']
+        },
+        1: {
+          body: '脳のメモリがいっぱいの状態です。今無理に詰め込んでも定着しないため、休養を取って明日の朝に回すのが最短ルート。',
+          ex: '具体例：今日は15分のパワーナップを優先。どうしても連続記録を繋ぎたいなら、単語や過去問を「1問だけ」解いて終了。',
+          support: 'パワーナップまたはサウンドスケープで、脳をしっかり冷却しましょう。',
+          cares: ['nap', 'soundscape']
+        }
+      }
+    };
+
+    function getMorningAndSleepAdvice(slot, band, isWeekend, sleepHours) {
+      if (slot === 'morning') {
+        const dayType = isWeekend ? '休日' : '平日';
+        const morningMap = {
+          6: {
+            body: isWeekend
+              ? '最高の休日スタート！心身ともにフル充電です。午前中のうちに一番やりたかった挑戦や外出・運動を入れると、記憶に残る充実した1日になります。'
+              : '絶好調の朝です！午前中が今日いちばん脳が冴える時間帯。最も大事な勉強・仕事・筋トレを昼前に配置すると圧倒的な手応えが得られます。',
+            ex: isWeekend
+              ? '具体例：朝のうちに散歩や趣味に40分没頭→午後は気の合う場所へ外出や読書でメリハリをつける。'
+              : '具体例：朝の30〜50分で「今日一番重いタスク」を片付けてしまい、午後は軽めの作業で余裕を作る。',
+            support: 'コップ1杯の水と日光でスイッチ完了。集中タイマーですぐ動き出せます。',
+            life: '好調な日ほど休憩を忘れがちです。午後に1回、5分だけ目を閉じてペース配分すると夜まで絶好調が続きます。',
+            cares: ['focus', 'switch']
+          },
+          5: {
+            body: isWeekend
+              ? '心地よく整った休日です。予定を詰め込みすぎず「やりたいこと2つ＋のんびり時間」の配分にすると、月曜の疲れも吹き飛びます。'
+              : 'クリアで好調なスタート。計画していた行動を着実にこなせる日なので、まず最初の1つを午前中に終わらせて勢いをつけましょう。',
+            ex: isWeekend
+              ? '具体例：午前は読書や筋トレを1時間→午後は散歩・入浴でゆっくり整える黄金の休日プラン。'
+              : '具体例：朝イチで今日やる行動を2〜3個に絞り、午前中に1番優先度の高いものを25分×2セット進める。',
+            support: '1分の切り替えスイッチで背伸びをして、軽やかに1日を始めましょう。',
+            life: '昼食後に10分だけ外を歩くか背伸びをすると、夕方の失速を防いで夜の充実度が上がります。',
+            cares: ['switch', 'focus']
+          },
+          4: {
+            body: isWeekend
+              ? '穏やかな休日の朝です。普段の疲れを抜きつつ、1つだけ「20分の自分時間（読書・散歩・片付け等）」を入れるとダラダラ感なく満たされます。'
+              : '安定した標準コンディション。スタートダッシュより「一定のペースで淡々と積む」意識が今日を充実させるコツです。',
+            ex: isWeekend
+              ? '具体例：午前はゆっくり過ごし、昼前に20分だけ散歩や部屋の片付けをして、午後は趣味や入浴で癒やす。'
+              : '具体例：朝の10分は軽い復習や準備でウォーミングアップし、本調子が出たら25分集中＋5分休憩で進める。',
+            support: '1分の切り替えスイッチか深呼吸で、体を穏やかに活動モードへ導きましょう。',
+            life: 'こまめな水分補給と、就寝90分前の入浴を意識すると、明日の朝さらにスコアが伸びます。',
+            cares: ['switch', 'breath']
+          },
+          3: {
+            body: isWeekend
+              ? '少し疲れや寝不足が残る休日の朝。今日は「生産性より回復」をテーマに、自然に触れる・昼寝・入浴など癒やし中心で過ごしましょう。'
+              : '自律神経が少し揺らいでいます。朝から全力で飛ばすと昼過ぎにガス欠になるため、午前中は軽めの作業から始めて様子を見ましょう。',
+            ex: isWeekend
+              ? '具体例：午前はスマホを置いてゆっくり朝食→午後に15分のパワーナップと20分の散歩でリセット。'
+              : '具体例：午前は単純作業や復習を中心に進め、昼休みに15分目を閉じて午後へ備える。',
+            support: 'まずは1分の切り替えスイッチか4-7-8深呼吸で、朝のリズムを整えましょう。',
+            life: '今日は予定を7割程度に抑え、夜はスマホを早めに置いていつもより30分早い就寝を目指してください。',
+            cares: ['breath', 'switch', 'journal']
+          },
+          2: {
+            body: isWeekend
+              ? 'しっかり休息が必要な休日です。予定を入れず、睡眠・温かい食事・デジタルデトックスで自律神経を徹底的に労わってください。'
+              : '朝から疲労・緊張サインが出ています。今日は「最低限これだけやればOK」を1つだけ決め、無理な予定は潔く明日に回しましょう。',
+            ex: isWeekend
+              ? '具体例：午前はスマホを見ずにダラダラ休養→午後はぬるめの湯船やストレッチで体を緩めるだけにする。'
+              : '具体例：重要な予定以外はスキップし、昼に15分のパワーナップを必ず確保して消耗を最小限に抑える。',
+            support: '朝の3分・筋弛緩法か深呼吸で、こわばった体を優しくほぐしてから動き出しましょう。',
+            life: '今日の最優先タスクは「今夜7時間以上の睡眠を取ること」。夕方以降は強い光とSNSを控えめに。',
+            cares: ['pmr', 'breath', 'nap']
+          },
+          1: {
+            body: isWeekend
+              ? '体力が底に近い休日の朝。何もしないことに罪悪感を持たず、布団でゆっくり休む・昼寝するなど完全休養日にしてください。'
+              : '回復が最優先の朝です。隠れ疲労が溜まっているため、今日は「守りの1日」と割り切り、細切れの休憩を最優先にしましょう。',
+            ex: isWeekend
+              ? '具体例：予定はすべて白紙にし、温かい飲み物＋昼寝＋早めの就寝でバッテリーをゼロから充電する。'
+              : '具体例：負荷の高い行動はすべてお休みし、1時間に1回は3分目を閉じて脳を休ませながら最低限だけこなす。',
+            support: 'まずはサウンドスケープか深呼吸で、呼吸を深くすることから始めましょう。',
+            life: '今日は一切無理をせず、早めに温かいお風呂に入っていつもより1時間早く眠りについてください。',
+            cares: ['soundscape', 'breath', 'nap']
+          }
+        };
+        const res = { ...morningMap[band] };
+        if (sleepHours !== null && sleepHours < 6.0) {
+          res.life = `昨夜の推定睡眠が約${sleepHours}時間と短めです。昼過ぎに15分のパワーナップを挟み、今夜は30〜60分早く就寝するとリズムが戻ります。` + res.life;
+        }
+        return { head1: `☀️ 今日の過ごし方（${dayType}）`, ...res };
+      }
+
+      // Sleep slot (6 bands)
+      const sleepMap = {
+        6: {
+          body: '心身が深く落ち着き、入眠に完璧なコンディションです。スマホを置けばスッと深いノンレム睡眠に入れます。',
+          ex: '具体例：この画面を閉じたら充電ケーブルに繋ぎ、部屋の電気を消して3回だけゆっくり息を吐いて眠る。',
+          support: 'そのままおやすみください。静かな自然音を小さく流すのもおすすめです。',
+          life: '今日の生活リズムが体に合っています。明日も同じくらいの時間に就寝できると好調が定着します。',
+          cares: ['soundscape', 'meditation']
+        },
+        5: {
+          body: '副交感神経がしっかり優位になっています。あと少し画面の光を断つだけで、質の高い回復睡眠が得られます。',
+          ex: '具体例：布団に入る10分前からスマホを触らず、首と肩を軽く3回回してから横になる。',
+          support: '3分のマインドフルネス瞑想で今日の頑張りを労わってから眠りましょう。',
+          life: '良い夜の過ごし方ができています。明日も朝の日光と水で気持ちよくスタートできます。',
+          cares: ['meditation', 'soundscape']
+        },
+        4: {
+          body: '標準的な夜の状態です。頭の中に明日の予定が残っていると眠りが浅くなるため、一度外に出してから寝るのがコツ。',
+          ex: '具体例：明日やることを3つだけ頭かメモに整理し、部屋の照明を暖色や暗めに落として15分後に布団へ。',
+          support: '3分ジャーナリングで今日のモヤモヤを書き出すと、入眠がぐっと早くなります。',
+          life: '寝る直前の動画視聴だけ避ければ、明日の朝スッキリ目覚められます。',
+          cares: ['journal', 'breath']
+        },
+        3: {
+          body: 'まだ少し交感神経（日中の活動モード）が残っています。このまま布団に入ると考え事が回りやすいので、5分だけクールダウンを。',
+          ex: '具体例：4-7-8深呼吸を3セット行い、足首をゆっくり10回回して手足に血流を巡らせてから横になる。',
+          support: '4-7-8深呼吸か目のリセット（3分）で、脳に「もう夜だよ」と合図を送りましょう。',
+          life: '明日の朝少し重く感じても大丈夫。まずは今夜、目を閉じて体を横たえる時間を優先してください。',
+          cares: ['breath', 'eye']
+        },
+        2: {
+          body: '緊張または疲労が強く、神経が高ぶっています。無理に「早く寝なきゃ」と焦るほど目が冴えるので、体の脱力から入りましょう。',
+          ex: '具体例：布団の上で3分・筋弛緩法（肩と足に力を入れてストンと抜く）をやってから、雨や波の音を聴いて目を閉じる。',
+          support: '3分・筋弛緩法と自然音（雨・波）の組み合わせが、高ぶった神経を最も早く鎮めます。',
+          life: '今日1日本当にお疲れさまでした。明日は予定を少し減らして、回復優先で大丈夫です。',
+          cares: ['pmr', 'soundscape', 'breath']
+        },
+        1: {
+          body: '自律神経がかなり消耗しています。反省会やスマホチェックは今すぐやめて、一秒でも早く目を閉じて体を休ませてください。',
+          ex: '具体例：アラームだけセットしたら画面を伏せ、温かい布団に入って「息を細く長く吐く」ことだけ意識する。',
+          support: '何も考えず、自然音か4-7-8呼吸だけでそのまま眠りにつきましょう。',
+          life: 'ここまでよく頑張りました。今は休むことが最大のメンテナンスです。おやすみなさい。',
+          cares: ['soundscape', 'breath']
         }
       };
-      return map[typeKey] || map.balanced;
+      return { head1: '🌙 今夜の整え方', ...sleepMap[band] };
     }
 
+    function getRecentMissedGoals() {
+      const nightRecs = records.filter(r => r.slot === 'sleep' && Array.isArray(r.doneActions));
+      if (nightRecs.length < 2) return [];
+      const recent3 = nightRecs.slice(-3);
+      const doneSet = new Set();
+      recent3.forEach(r => r.doneActions.forEach(a => doneSet.add(a)));
+      return userGoals.filter(g => !doneSet.has(g));
+    }
+
+    // ==========================================
+    // 8. Result View & Deep Analytics Insights
+    // ==========================================
     function renderResultView() {
       const rec = records.find(r => r.id === activeResultId) || records[records.length - 1];
       if (!rec) {
@@ -1974,25 +3306,92 @@
       document.getElementById('noResultMsg').style.display = 'none';
       document.getElementById('resultContent').style.display = 'block';
 
-      document.getElementById('resDateMeta').textContent = `${rec.date} ${formatTimeHM(rec.timestamp)} ・ ${SLOT_LABELS[rec.slot]}`;
-      document.getElementById('resStatusBadge').textContent = rec.typeLabel;
+      const slotDisp = rec.slot === 'study'
+        ? `${getActionObj(rec.actionId || 'study').label}前`
+        : SLOT_LABELS[rec.slot];
+      const band = rec.band || computeScoreAndType(rec.bpm, rec.hrv).band;
+
+      document.getElementById('resDateMeta').textContent = `${rec.date} ${formatTimeHM(rec.timestamp)} ・ ${slotDisp}`;
+      document.getElementById('resStatusBadge').textContent = `${rec.typeLabel}（レベル ${band}/6）`;
       document.getElementById('resScore').innerHTML = `${rec.score} <span>/ 100</span>`;
       document.getElementById('resBpm').textContent = rec.bpm;
       document.getElementById('resHrv').textContent = rec.hrv;
       document.getElementById('resBalanceThumb').style.left = `${rec.balance}%`;
 
-      const adv = getAdvice(rec.slot, rec.typeKey);
-      document.getElementById('advStudy').textContent = adv.study;
-      document.getElementById('advAction').textContent = adv.action;
-      document.getElementById('advLife').textContent = adv.life;
+      // Sub strip for Morning (sleep + missed actions) or Night (face + done actions)
+      const subStrip = document.getElementById('resSubStrip');
+      if (rec.slot === 'morning') {
+        const parts = [];
+        if (rec.sleepHours !== null && rec.sleepHours !== undefined) {
+          parts.push(`🛏️ 推定睡眠：<b>約${rec.sleepHours}時間</b>（昨夜 ${rec.bedtimeStr} → 起床 ${formatTimeHM(rec.timestamp)}）`);
+        } else {
+          parts.push(`☀️ 推定起床：<b>${formatTimeHM(rec.timestamp)}</b>`);
+        }
+        const missed = getRecentMissedGoals();
+        if (missed.length > 0) {
+          const names = missed.slice(0, 3).map(id => getActionObj(id).label).join('・');
+          parts.push(`💡 最近できていない行動：<b>${names}</b>（今日20分だけ取り入れてみませんか？）`);
+        }
+        subStrip.innerHTML = parts.join('<br>');
+        subStrip.style.display = 'block';
+      } else if (rec.slot === 'sleep' && rec.rating) {
+        const doneNames = (rec.doneActions && rec.doneActions.length)
+          ? rec.doneActions.map(id => getActionObj(id).label).join('、')
+          : 'なし';
+        subStrip.innerHTML = `今日の充実度：<b>${FACE_MAP[rec.rating]} ${FACE_TEXT[rec.rating]}（${rec.rating}/5）</b><br>できた行動：${doneNames}`;
+        subStrip.style.display = 'block';
+      } else {
+        subStrip.style.display = 'none';
+      }
+
+      // Populate Advice
+      const isWeekend = isWeekendDate(rec.date);
+      let adv;
+      if (rec.slot === 'study') {
+        const actObj = getActionObj(rec.actionId || 'study');
+        const actAdv = (ACTION_ADVICE_6[actObj.id] || ACTION_ADVICE_6.study)[band];
+        document.getElementById('advHead1').textContent = `${actObj.icon} ${actObj.label}の進め方`;
+        document.getElementById('advStudy').textContent = actAdv.body;
+        document.getElementById('advExample').textContent = actAdv.ex;
+        document.getElementById('advExample').style.display = 'block';
+        document.getElementById('advAction').textContent = actAdv.support;
+
+        const lifePool = {
+          6: 'コンディションが最高です。水分補給と小休憩を挟みながら、この良い流れを夕方まで活かしましょう。',
+          5: '良いリズムです。行動が終わったら5分だけ伸びをして、次の予定へスムーズに切り替えましょう。',
+          4: '安定しています。1〜2時間おきに立ち上がって遠くを見ると、目の疲れと自律神経の乱れを防げます。',
+          3: '少し張り詰めやすい日です。行動の合間にスマホを見ず3分目を閉じるだけで、夜の疲れ方が全く変わります。',
+          2: '疲労・緊張サインが出ています。今日は予定を詰め込みすぎず、夜はぬるめの湯船で早めに切り上げましょう。',
+          1: '体力が低下しています。今日は回復を最優先にし、温かい食事と7時間以上の睡眠で明日に備えてください。'
+        };
+        document.getElementById('advHead3').textContent = isWeekend ? '🌿 休日の健康・過ごし方' : '🌿 今日の健康・1日の過ごし方';
+        document.getElementById('advLife').textContent = isWeekend
+          ? lifePool[band] + ' 休日なので、普段の起床時間から大きくズレないリズムを意識すると月曜が楽になります。'
+          : lifePool[band];
+        adv = actAdv;
+      } else {
+        adv = getMorningAndSleepAdvice(rec.slot, band, isWeekend, rec.sleepHours);
+        document.getElementById('advHead1').textContent = adv.head1;
+        document.getElementById('advStudy').textContent = adv.body;
+        document.getElementById('advExample').textContent = adv.ex;
+        document.getElementById('advExample').style.display = 'block';
+        document.getElementById('advAction').textContent = adv.support;
+        document.getElementById('advHead3').textContent = rec.slot === 'sleep' ? '🌿 明日へつなぐ健康ヒント' : '🌿 今日の健康・生活リズム';
+        document.getElementById('advLife').textContent = adv.life;
+      }
 
       const careNames = {
-        breath: '🌬️ 4-7-8 深呼吸を開く',
-        nap: '🌙 15分 昼寝画面を開く',
-        meditation: '🧘 瞑想画面を開く',
-        focus: '⏱️ 集中勉強タイマーを開く'
+        breath: '🌬️ 4-7-8 深呼吸',
+        nap: '🌙 パワーナップ',
+        meditation: '🧘 瞑想を開く',
+        focus: '⏱️ 集中タイマー',
+        journal: '✍️ ジャーナリング',
+        eye: '👁️ 目のリセット',
+        pmr: '💪 3分・筋弛緩法',
+        soundscape: '🌊 サウンドスケープ',
+        switch: '🧊 切り替えスイッチ'
       };
-      document.getElementById('advCareButtons').innerHTML = adv.cares.map(c =>
+      document.getElementById('advCareButtons').innerHTML = (adv.cares || []).map(c =>
         `<button class="btn btn-secondary btn-sm" onclick="openCare('${c}')">${careNames[c]}</button>`
       ).join('');
 
@@ -2002,8 +3401,9 @@
     function renderInsights(currentRec) {
       const container = document.getElementById('insightsContainer');
       const items = [];
+      const slotName = SLOT_LABELS[currentRec.slot];
 
-      // 1. Personal Baseline Comparison
+      // ① Personal Baseline Comparison
       const sameSlotRecs = records.filter(r => r.slot === currentRec.slot && r.id !== currentRec.id);
       if (sameSlotRecs.length >= 3) {
         const avgHrv = Math.round(sameSlotRecs.reduce((s, r) => s + r.hrv, 0) / sameSlotRecs.length);
@@ -2011,38 +3411,38 @@
         const diffHrv = currentRec.hrv - avgHrv;
         const sign = diffHrv >= 0 ? '+' : '';
         let comment = '普段通りの安定した水準です。';
-        if (diffHrv >= 8) comment = '自分の平均より回復度が高く、いつも以上に粘り強く集中できる日です。';
+        if (diffHrv >= 8) comment = '自分の平均より回復度が高く、いつも以上に粘り強く取り組める日です。';
         else if (diffHrv <= -8) comment = '自分の平均よりHRVが低下しています。自覚がなくても隠れ疲労が溜まっているため、休憩を多めに取ってください。';
         items.push({
           tag: '① あなたの普段の平均（基準値）との比較',
-          text: `${SLOT_LABELS[currentRec.slot]}の過去平均は HRV ${avgHrv}ms（スコア ${avgScore}）です。今回は ${sign}${diffHrv}ms。${comment}`
+          text: `「${slotName}」の過去平均は HRV ${avgHrv}ms（スコア ${avgScore}）です。今回は ${sign}${diffHrv}ms。${comment}`
         });
       } else {
         items.push({
           tag: '① あなたの普段の平均（基準値）との比較',
-          text: `「${SLOT_LABELS[currentRec.slot]}」の記録があと ${3 - sameSlotRecs.length} 回たまると、あなた自身の平均値とのズレから正確な疲労判定ができるようになります。`
+          text: `「${slotName}」の記録があと ${3 - sameSlotRecs.length} 回たまると、あなた自身の平均値とのズレから正確な疲労判定ができるようになります。`
         });
       }
 
-      // 2. Morning vs Study Drop
+      // ② Morning vs Pre-Action Fatigue Drop
       const todayMorning = records.filter(r => r.date === currentRec.date && r.slot === 'morning');
-      const todayStudy = records.filter(r => r.date === currentRec.date && r.slot === 'study');
-      if (todayMorning.length > 0 && todayStudy.length > 0) {
+      const todayPre = records.filter(r => r.date === currentRec.date && r.slot === 'study');
+      if (todayMorning.length > 0 && todayPre.length > 0) {
         const mAvg = Math.round(todayMorning.reduce((s, r) => s + r.score, 0) / todayMorning.length);
-        const sAvg = Math.round(todayStudy.reduce((s, r) => s + r.score, 0) / todayStudy.length);
+        const sAvg = Math.round(todayPre.reduce((s, r) => s + r.score, 0) / todayPre.length);
         const drop = sAvg - mAvg;
-        let msg = drop >= -5
-          ? `朝から勉強前にかけてコンディションが維持されています（変化 ${drop >= 0 ? '+' : ''}${drop}点）。思考系・演習科目に最適です。`
-          : `朝から勉強前にかけてスコアが ${Math.abs(drop)}点 下がっています。日中の消耗が大きいため、暗記や復習など負荷の軽い科目から入るのが実用的です。`;
-        items.push({ tag: '② 朝 vs 勉強前の疲労変化', text: msg });
+        const msg = drop >= -5
+          ? `朝から行動前にかけてコンディションが維持されています（変化 ${drop >= 0 ? '+' : ''}${drop}点）。思考系・高強度な行動にも向いています。`
+          : `朝から行動前にかけてスコアが ${Math.abs(drop)}点 下がっています。日中の消耗が大きいため、3〜5分のケアを挟んでから負荷の軽いメニューで入るのが実用的です。`;
+        items.push({ tag: '② 朝 vs 行動前の疲労変化', text: msg });
       } else {
         items.push({
-          tag: '② 朝 vs 勉強前の疲労変化',
-          text: '同じ日に「朝」と「勉強前」の両方を測ると、日中の消耗度と今取り組むべき最適な科目タイプを分析できます。'
+          tag: '② 朝 vs 行動前の疲労変化',
+          text: '同じ日に「朝」と「行動前」の両方を測ると、日中の消耗度と今取り組むべき最適な負荷を分析できます。'
         });
       }
 
-      // 3. 3-7 Day Trend Warning
+      // ③ 3-7 Day Trend Warning
       const uniqueDays = [...new Set(records.map(r => r.date))].sort();
       if (uniqueDays.length >= 4) {
         const recent3 = uniqueDays.slice(-3);
@@ -2058,7 +3458,7 @@
           const trendMsg = diff <= -7
             ? `直近3日間の平均スコアがそれ以前より ${Math.abs(diff)}点 低下しています。慢性疲労のサインが出ているため、今週どこかで意識的な休養日を作ってください。`
             : diff >= 5
-            ? `直近3日間の平均スコアが +${diff}点 と上向きです。現在の生活リズムと勉強ペースが体に合っています。`
+            ? `直近3日間の平均スコアが +${diff}点 と上向きです。現在の生活リズムと行動ペースが体に合っています。`
             : `直近1週間のコンディションは安定しています（変動 ${diff >= 0 ? '+' : ''}${diff}点）。`;
           items.push({ tag: '③ 直近3〜7日のトレンド警戒', text: trendMsg });
         }
@@ -2069,31 +3469,108 @@
         });
       }
 
-      // 4. Sleep & Recovery Quality
-      const morningRecs = records.filter(r => r.slot === 'morning');
-      if (morningRecs.length >= 3) {
-        const latestM = morningRecs[morningRecs.length - 1];
-        const prevM = morningRecs.slice(0, -1);
-        const mHrvAvg = Math.round(prevM.reduce((s, r) => s + r.hrv, 0) / prevM.length);
-        const recovMsg = latestM.hrv >= mHrvAvg
-          ? `直近の朝HRVは ${latestM.hrv}ms（普段の平均 ${mHrvAvg}ms）で、睡眠による回復が十分に機能しています。`
-          : `直近の朝HRVは ${latestM.hrv}ms と普段（${mHrvAvg}ms）より低めです。睡眠時間が短いか、就寝前のスマホ・夜食で眠りが浅くなっている可能性があります。`;
-        items.push({ tag: '④ 睡眠・回復の質', text: recovMsg });
+      // ④ Sleep Duration, Bedtime & Recovery Analysis
+      const sleepMorningRecs = records.filter(r => r.slot === 'morning' && r.sleepHours !== null && r.sleepHours !== undefined);
+      if (sleepMorningRecs.length >= 2) {
+        const avgSleep = (sleepMorningRecs.reduce((s, r) => s + r.sleepHours, 0) / sleepMorningRecs.length).toFixed(1);
+        const goodMornings = sleepMorningRecs.filter(r => r.score >= 65);
+        let sleepMsg = `これまでの平均推定睡眠は <b>約${avgSleep}時間</b> です。`;
+        if (goodMornings.length > 0) {
+          const bestSleepAvg = (goodMornings.reduce((s, r) => s + r.sleepHours, 0) / goodMornings.length).toFixed(1);
+          // Find average bedtime of good mornings
+          const bedMins = goodMornings.filter(r => r.bedtimeStr).map(r => {
+            const [hh, mm] = r.bedtimeStr.split(':').map(Number);
+            return (hh < 12 ? hh + 24 : hh) * 60 + mm;
+          });
+          let bedAdvice = '';
+          if (bedMins.length > 0) {
+            const avgBedMin = Math.round(bedMins.reduce((a, b) => a + b, 0) / bedMins.length);
+            const bh = Math.floor(avgBedMin / 60) % 24;
+            const bm = avgBedMin % 60;
+            bedAdvice = `調子が良い翌朝の平均就寝は <b>${String(bh).padStart(2,'0')}:${String(bm).padStart(2,'0')}頃</b>（睡眠約${bestSleepAvg}時間）。この時間帯に就寝前計測を済ませるのがあなたの黄金リズムです。`;
+          }
+          sleepMsg += ' ' + bedAdvice;
+        } else if (Number(avgSleep) < 6.5) {
+          sleepMsg += ' やや睡眠不足の傾向があるため、今夜はいつもより30分早く就寝前計測を終えて布団に入ってみましょう。';
+        }
+        items.push({ tag: '④ 睡眠リズム・ベスト就寝時間の分析', text: sleepMsg });
       } else {
         items.push({
-          tag: '④ 睡眠・回復の質',
-          text: `「朝」の記録があと ${3 - morningRecs.length} 日分たまると、睡眠による回復の質を評価できるようになります。`
+          tag: '④ 睡眠リズム・ベスト就寝時間の分析',
+          text: '「就寝前」と翌「朝」をセットで2日以上計測すると、推定睡眠時間と最も調子が上がるベスト就寝時間を自動解析します。'
         });
       }
 
-      // 5. Practical Protocol (Study / Caffeine / Night)
-      let proto = '';
-      if (currentRec.typeKey === 'tense' || currentRec.typeKey === 'tired') {
-        proto = '【勉強】25分集中＋5〜10分完全休憩（スマホ見ない） / 【カフェイン】今日は控えめ、14時以降はNG / 【夜】就寝90分前の入浴で副交感神経を回復。';
+      // ⑤ Deep Fulfillment Reason Analysis (Single action, Action Pairs, Sleep × Fulfillment)
+      const nightRecs = records.filter(r => r.slot === 'sleep' && r.rating);
+      if (nightRecs.length >= 2) {
+        const overallAvg = (nightRecs.reduce((s, r) => s + r.rating, 0) / nightRecs.length);
+        // Single action average rating
+        const actStats = {};
+        nightRecs.forEach(r => {
+          (r.doneActions || []).forEach(a => {
+            if (!actStats[a]) actStats[a] = { sum: 0, cnt: 0 };
+            actStats[a].sum += r.rating;
+            actStats[a].cnt++;
+          });
+        });
+        const rankedActs = Object.entries(actStats)
+          .map(([id, st]) => ({ id, avg: st.sum / st.cnt, cnt: st.cnt }))
+          .sort((a, b) => b.avg - a.avg || b.cnt - a.cnt);
+
+        // Pair synergy analysis
+        const pairStats = {};
+        nightRecs.forEach(r => {
+          const arr = [...(r.doneActions || [])].sort();
+          for (let i = 0; i < arr.length; i++) {
+            for (let j = i + 1; j < arr.length; j++) {
+              const k = `${arr[i]}__${arr[j]}`;
+              if (!pairStats[k]) pairStats[k] = { sum: 0, cnt: 0 };
+              pairStats[k].sum += r.rating;
+              pairStats[k].cnt++;
+            }
+          }
+        });
+        const bestPair = Object.entries(pairStats)
+          .map(([k, st]) => ({ k, avg: st.sum / st.cnt, cnt: st.cnt }))
+          .filter(p => p.cnt >= 2 || (nightRecs.length <= 4 && p.avg >= 4))
+          .sort((a, b) => b.avg - a.avg || b.cnt - a.cnt)[0];
+
+        // Sleep vs Fulfillment on the same date
+        const sameDaySleepRatings = nightRecs.map(nr => {
+          const m = records.find(r => r.date === nr.date && r.slot === 'morning' && r.sleepHours !== null);
+          return m ? { sleep: m.sleepHours, rating: nr.rating } : null;
+        }).filter(Boolean);
+
+        const parts = [];
+        if (rankedActs.length > 0) {
+          const top = rankedActs[0];
+          const diff = (top.avg - overallAvg).toFixed(1);
+          parts.push(`充実度が最も高まりやすい行動は<b>「${getActionObj(top.id).label}」</b>（実施日の平均 ${top.avg.toFixed(1)}/5、全体比 ${Number(diff) >= 0 ? '+' : ''}${diff}）。`);
+        }
+        if (bestPair) {
+          const [a1, a2] = bestPair.k.split('__');
+          parts.push(`特に<b>「${getActionObj(a1).label} × ${getActionObj(a2).label}」</b>をセットで行えた日は平均充実度 <b>${bestPair.avg.toFixed(1)}/5</b> と相乗効果が出ています。`);
+        }
+        if (sameDaySleepRatings.length >= 2) {
+          const longS = sameDaySleepRatings.filter(x => x.sleep >= 6.5);
+          const shortS = sameDaySleepRatings.filter(x => x.sleep < 6.5);
+          if (longS.length && shortS.length) {
+            const lAvg = (longS.reduce((s, x) => s + x.rating, 0) / longS.length).toFixed(1);
+            const sAvg = (shortS.reduce((s, x) => s + x.rating, 0) / shortS.length).toFixed(1);
+            parts.push(`睡眠6.5時間以上の日は平均充実度 ${lAvg}、6.5時間未満は ${sAvg} と、睡眠時間が満足度に直結しています。`);
+          }
+        }
+        if (parts.length === 0) {
+          parts.push(`これまでの平均充実度は ${overallAvg.toFixed(1)}/5 です。夜のチェックを続けると、充実した日の具体的な理由が浮かび上がります。`);
+        }
+        items.push({ tag: '⑤ 充実した日の詳しい理由・傾向分析', text: parts.join(' ') });
       } else {
-        proto = '【勉強】50分集中＋10分休憩のディープワーク向き / 【カフェイン】午前〜14時までに1杯程度なら効果的 / 【夜】就寝1時間前の強い光を避ければ明日も好調を維持。';
+        items.push({
+          tag: '⑤ 充実した日の詳しい理由・傾向分析',
+          text: '「就寝前」の計測でできた行動と顔の5段階評価を2日以上記録すると、充実度が高い日の行動パターンや組み合わせを詳しく解析します。'
+        });
       }
-      items.push({ tag: '⑤ 今日の最適プロトコル', text: proto });
 
       container.innerHTML = items.map(it => `
         <div class="insight-item">
@@ -2104,27 +3581,19 @@
     }
 
     // ==========================================
-    // 7. Care Modes (Web Audio + Timers)
+    // 9. Care Modes (9 Modes + Calming Quotes + Journal + Haptics)
     // ==========================================
     let careInterval = null;
-    let audioCtx = null;
+    let quoteInterval = null;
 
-    function playChime(freq = 528, dur = 1.2) {
-      try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.15, audioCtx.currentTime + 0.05);
-        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + dur);
-      } catch (e) {}
-    }
+    const CALM_QUOTES = [
+      '肩の力をすっと抜いて、今の呼吸にそっと気づきましょう。',
+      '雑念が浮かんでも大丈夫。「考えたな」と優しく手放して呼吸に戻ります。',
+      '今日ここまで頑張ってきた自分の心と体を、ただそのまま認めてあげましょう。',
+      '息を吐くたびに、頭の中の重たさが少しずつ溶けていくのをイメージします。',
+      '完璧じゃなくて大丈夫。今この数分間だけは、何もしなくていい時間です。',
+      '静かに吸って、細く長く吐き出す。それだけで自律神経は整っていきます。'
+    ];
 
     function openCare(mode) {
       stopCareTimer();
@@ -2151,35 +3620,73 @@
         renderSimpleTimer(body, [
           { label: '15分（おすすめ）', sec: 15 * 60 },
           { label: '20分', sec: 20 * 60 }
-        ], '目を閉じて楽な姿勢で休みましょう。終了時に優しい音でお知らせします。');
+        ], '目を閉じて楽な姿勢で休みましょう。終了時に優しい音と振動でお知らせします。', false);
       } else if (mode === 'meditation') {
         title.textContent = 'マインドフルネス瞑想';
         renderSimpleTimer(body, [
           { label: '3分', sec: 3 * 60 },
           { label: '5分', sec: 5 * 60 },
           { label: '10分', sec: 10 * 60 }
-        ], '呼吸の出入りだけに意識を向けます。雑念が浮かんでも「考えたな」と流して呼吸に戻りましょう。');
+        ], '始める前に、まず一度だけ大きく息を吐き出しましょう。', true);
       } else if (mode === 'focus') {
-        title.textContent = '集中勉強タイマー';
+        title.textContent = '集中タイマー';
         renderSimpleTimer(body, [
           { label: '25分（ポモドーロ）', sec: 25 * 60 },
           { label: '50分（ディープ）', sec: 50 * 60 }
-        ], 'スマホを伏せて、決めた1つの課題だけに集中しましょう。');
+        ], 'スマホを伏せて、決めた1つの行動だけに集中しましょう。', false);
+      } else if (mode === 'journal') {
+        title.textContent = 'ジャーナリング（書く瞑想）';
+        renderJournalMode(body);
+      } else if (mode === 'eye') {
+        overlay.classList.add('dark-mode');
+        title.textContent = '目のリセット（3分）';
+        renderGuidedSequence(body, [
+          { name: '手のひらを温めて目を覆う', desc: '両手をこすり合わせて温め、閉じた目を優しく覆います（光を入れない）。', sec: 60 },
+          { name: 'そのまま深く呼吸する', desc: '目の奥の力を抜き、ゆっくり息を吐き出します。', sec: 60 },
+          { name: '遠くをぼんやり眺める', desc: '目を開け、窓の外や部屋の一番遠くを力を抜いて30秒見ます。', sec: 40 },
+          { name: 'ゆっくりまばたき', desc: 'ぎゅっと閉じてパッと開く、をリズムよく繰り返します。', sec: 20 }
+        ]);
+      } else if (mode === 'pmr') {
+        title.textContent = '3分・筋弛緩法';
+        renderGuidedSequence(body, [
+          { name: '両手をギュッと握る（5秒）', desc: '7割くらいの力で拳を握りしめます。', sec: 5 },
+          { name: 'ストンと脱力（15秒）', desc: '一気に力を抜き、指先がじわっと温かくなるのを感じます。', sec: 15 },
+          { name: '両肩を耳にすくめる（5秒）', desc: '肩をギュッと上に持ち上げます。', sec: 5 },
+          { name: 'ストンと落とす（15秒）', desc: '吐く息と同時に肩を一気に落とし、重さを感じます。', sec: 15 },
+          { name: '顔と奥歯をギュッとする（5秒）', desc: '目を閉じて顔の中心に力を集めます。', sec: 5 },
+          { name: '表情をふにゃっと緩める（15秒）', desc: '口を少し開け、顎と頬の力を完全に抜きます。', sec: 15 },
+          { name: '足先に力を入れる（5秒）', desc: 'つま先をギュッと丸めて力を入れます。', sec: 5 },
+          { name: '全身の脱力を味わう（20秒）', desc: '足から頭まで、重力が体を支えてくれる感覚に任せます。', sec: 20 }
+        ]);
+      } else if (mode === 'soundscape') {
+        overlay.classList.add('dark-mode');
+        title.textContent = 'サウンドスケープ';
+        renderSoundscapeMode(body);
+      } else if (mode === 'switch') {
+        title.textContent = '1分・切り替えスイッチ';
+        renderGuidedSequence(body, [
+          { name: '水を一口飲む（15秒）', desc: '冷たい水か白湯をゆっくり一口飲み、体を目覚めさせます。', sec: 15 },
+          { name: '大きく背伸び（20秒）', desc: '両手を頭上に組んでグッと伸び、胸と肋骨を広げます。', sec: 20 },
+          { name: 'テンポよく深呼吸×3（25秒）', desc: '鼻からしっかり吸い、口からスッキリ吐き切ります。さあ始めましょう！', sec: 25 }
+        ]);
       }
     }
 
-    function renderSimpleTimer(container, presets, desc) {
+    function renderSimpleTimer(container, presets, desc, showQuotes = false) {
       let totalSec = presets[0].sec;
       let remainSec = totalSec;
       let running = false;
+      let qIdx = Math.floor(Math.random() * CALM_QUOTES.length);
 
       container.innerHTML = `
-        <p class="muted" style="max-width:300px;">${desc}</p>
-        <div style="display:flex; gap:8px; margin-top:12px;">
-          ${presets.map((p, i) => `<button class="btn btn-secondary btn-sm preset-btn" data-sec="${p.sec}">${p.label}</button>`).join('')}
+        <p class="muted" style="max-width:300px; margin-bottom:6px;">${desc}</p>
+        ${showQuotes ? `<div class="calm-quote-box" id="calmQuoteBox">${CALM_QUOTES[qIdx]}</div>` : ''}
+        <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; justify-content:center;">
+          ${presets.map(p => `<button class="btn btn-secondary btn-sm preset-btn" data-sec="${p.sec}">${p.label}</button>`).join('')}
         </div>
         <div class="timer-big" id="careTimerDisp">${formatMMSS(remainSec)}</div>
         <button class="btn btn-primary" id="careStartToggle" style="max-width:240px;">スタート</button>
+        ${showQuotes ? `<p class="muted" style="margin-top:12px; font-size:11.5px;">※右上の 🔇/🔊 ボタンから雨や波の音も流せます</p>` : ''}
       `;
 
       container.querySelectorAll('.preset-btn').forEach(btn => {
@@ -2202,15 +3709,218 @@
           playChime(528, 0.8);
           running = true;
           document.getElementById('careStartToggle').textContent = '一時停止';
+
+          if (showQuotes) {
+            quoteInterval = setInterval(() => {
+              const box = document.getElementById('calmQuoteBox');
+              if (!box) return;
+              box.style.opacity = '0';
+              setTimeout(() => {
+                qIdx = (qIdx + 1) % CALM_QUOTES.length;
+                box.textContent = CALM_QUOTES[qIdx];
+                box.style.opacity = '1';
+              }, 500);
+            }, 14000);
+          }
+
           careInterval = setInterval(() => {
             remainSec--;
             document.getElementById('careTimerDisp').textContent = formatMMSS(Math.max(0, remainSec));
             if (remainSec <= 0) {
               stopCareTimer();
               running = false;
-              playChime(660, 1.5);
-              setTimeout(() => playChime(880, 1.8), 400);
-              document.getElementById('careStartToggle').textContent = '完了しました';
+              triggerFeedback('finish');
+              document.getElementById('careStartToggle').textContent = '完了しました ✓';
+            }
+          }, 1000);
+        }
+      });
+    }
+
+    function renderJournalMode(container) {
+      let remainSec = 180;
+      let running = false;
+
+      container.innerHTML = `
+        <p class="muted" style="max-width:340px; margin:0;">頭の中にあるモヤモヤや気になることを、綺麗な文章にしようとせずそのまま書き出してみましょう。</p>
+        <div style="display:flex; gap:8px; margin-top:10px; align-items:center;">
+          <button class="btn btn-secondary btn-sm j-preset" data-sec="180">3分</button>
+          <button class="btn btn-secondary btn-sm j-preset" data-sec="300">5分</button>
+          <b id="journalTimerDisp" style="font-size:18px; margin-left:6px; font-variant-numeric:tabular-nums;">03:00</b>
+          <button class="btn btn-secondary btn-sm" id="journalTimerBtn">開始</button>
+        </div>
+        <textarea id="journalTextInput" class="journal-textarea" placeholder="例：ちょっと焦ってる。テスト範囲が広くてどこから手をつけていいか分からない…"></textarea>
+        <button class="btn btn-primary" id="saveJournalBtn" style="max-width:260px;">書き終えて保存する</button>
+        <p class="muted" style="margin-top:8px; font-size:11.5px;">保存したメモは履歴タブの最下部にひっそりと保管されます。</p>
+      `;
+
+      container.querySelectorAll('.j-preset').forEach(b => {
+        b.addEventListener('click', () => {
+          stopCareTimer();
+          running = false;
+          remainSec = Number(b.dataset.sec);
+          document.getElementById('journalTimerDisp').textContent = formatMMSS(remainSec);
+          document.getElementById('journalTimerBtn').textContent = '開始';
+        });
+      });
+
+      document.getElementById('journalTimerBtn').addEventListener('click', () => {
+        if (running) {
+          stopCareTimer();
+          running = false;
+          document.getElementById('journalTimerBtn').textContent = '再開';
+        } else {
+          running = true;
+          document.getElementById('journalTimerBtn').textContent = '停止';
+          careInterval = setInterval(() => {
+            remainSec--;
+            document.getElementById('journalTimerDisp').textContent = formatMMSS(Math.max(0, remainSec));
+            if (remainSec <= 0) {
+              stopCareTimer();
+              running = false;
+              triggerFeedback('finish');
+              document.getElementById('journalTimerBtn').textContent = '完了';
+            }
+          }, 1000);
+        }
+      });
+
+      document.getElementById('saveJournalBtn').addEventListener('click', () => {
+        const text = document.getElementById('journalTextInput').value.trim();
+        if (!text) {
+          alert('何か一言でも書いてから保存してください。');
+          return;
+        }
+        journals.unshift({
+          id: 'j_' + Date.now(),
+          timestamp: Date.now(),
+          date: formatDateKey(new Date()),
+          text
+        });
+        saveJournalsStorage();
+        triggerFeedback('done');
+        stopCareTimer();
+        document.getElementById('careOverlay').classList.remove('active');
+        alert('頭の中を書き出せました！少しスッキリした状態で進みましょう。');
+      });
+    }
+
+    function renderGuidedSequence(container, steps) {
+      let stepIdx = 0;
+      let count = steps[0].sec;
+      let running = false;
+
+      container.innerHTML = `
+        <div class="status-pill" id="seqStepBadge">ステップ 1 / ${steps.length}</div>
+        <h3 id="seqStepName" style="margin:6px 0; font-size:19px;">${steps[0].name}</h3>
+        <p class="muted" id="seqStepDesc" style="max-width:300px; min-height:44px;">${steps[0].desc}</p>
+        <div class="timer-big" id="seqTimerDisp">${count}秒</div>
+        <button class="btn btn-primary" id="seqStartBtn" style="max-width:240px;">スタート</button>
+      `;
+
+      const applyStep = () => {
+        const st = steps[stepIdx];
+        document.getElementById('seqStepBadge').textContent = `ステップ ${stepIdx + 1} / ${steps.length}`;
+        document.getElementById('seqStepName').textContent = st.name;
+        document.getElementById('seqStepDesc').textContent = st.desc;
+        document.getElementById('seqTimerDisp').textContent = `${count}秒`;
+      };
+
+      document.getElementById('seqStartBtn').addEventListener('click', () => {
+        if (running) {
+          stopCareTimer();
+          running = false;
+          document.getElementById('seqStartBtn').textContent = '再開';
+          return;
+        }
+        if (stepIdx >= steps.length) {
+          stepIdx = 0;
+          count = steps[0].sec;
+          applyStep();
+        }
+        triggerFeedback('step');
+        running = true;
+        document.getElementById('seqStartBtn').textContent = '一時停止';
+        careInterval = setInterval(() => {
+          count--;
+          if (count <= 0) {
+            stepIdx++;
+            if (stepIdx >= steps.length) {
+              stopCareTimer();
+              running = false;
+              triggerFeedback('finish');
+              document.getElementById('seqStepBadge').textContent = '完了';
+              document.getElementById('seqStepName').textContent = 'お疲れさまでした';
+              document.getElementById('seqStepDesc').textContent = '体と頭がすっと軽くなった感覚を味わってみましょう。';
+              document.getElementById('seqTimerDisp').textContent = '✓';
+              document.getElementById('seqStartBtn').textContent = 'もう一度やる';
+              return;
+            }
+            count = steps[stepIdx].sec;
+            triggerFeedback('step');
+            applyStep();
+          } else {
+            document.getElementById('seqTimerDisp').textContent = `${count}秒`;
+          }
+        }, 1000);
+      });
+    }
+
+    function renderSoundscapeMode(container) {
+      let remainSec = 180;
+      let running = false;
+      if (AmbientSound.type === 'off') AmbientSound.start('rain');
+
+      container.innerHTML = `
+        <p class="muted" style="max-width:300px;">波紋と自然音だけに意識をゆだね、何も考えない静かな時間を過ごしましょう。</p>
+        <div class="ripple-stage">
+          <div class="ripple-ring"></div>
+          <div class="ripple-ring"></div>
+          <div class="ripple-ring"></div>
+          <span id="scTimerDisp" style="font-size:24px; font-weight:800; font-variant-numeric:tabular-nums;">03:00</span>
+        </div>
+        <div style="display:flex; gap:6px; margin-bottom:14px; flex-wrap:wrap; justify-content:center;">
+          <button class="btn btn-secondary btn-sm sc-snd" data-s="rain">🌧️ 雨</button>
+          <button class="btn btn-secondary btn-sm sc-snd" data-s="wave">🌊 波</button>
+          <button class="btn btn-secondary btn-sm sc-snd" data-s="fire">🔥 焚き火</button>
+          <button class="btn btn-secondary btn-sm sc-snd" data-s="forest">🌲 森</button>
+        </div>
+        <div style="display:flex; gap:8px; margin-bottom:14px;">
+          <button class="btn btn-secondary btn-sm sc-sec" data-sec="60">1分</button>
+          <button class="btn btn-secondary btn-sm sc-sec" data-sec="180">3分</button>
+          <button class="btn btn-secondary btn-sm sc-sec" data-sec="300">5分</button>
+        </div>
+        <button class="btn btn-primary" id="scStartBtn" style="max-width:240px;">スタート</button>
+      `;
+
+      container.querySelectorAll('.sc-snd').forEach(b => {
+        b.addEventListener('click', () => AmbientSound.start(b.dataset.s));
+      });
+      container.querySelectorAll('.sc-sec').forEach(b => {
+        b.addEventListener('click', () => {
+          stopCareTimer();
+          running = false;
+          remainSec = Number(b.dataset.sec);
+          document.getElementById('scTimerDisp').textContent = formatMMSS(remainSec);
+          document.getElementById('scStartBtn').textContent = 'スタート';
+        });
+      });
+      document.getElementById('scStartBtn').addEventListener('click', () => {
+        if (running) {
+          stopCareTimer();
+          running = false;
+          document.getElementById('scStartBtn').textContent = '再開';
+        } else {
+          running = true;
+          document.getElementById('scStartBtn').textContent = '一時停止';
+          careInterval = setInterval(() => {
+            remainSec--;
+            document.getElementById('scTimerDisp').textContent = formatMMSS(Math.max(0, remainSec));
+            if (remainSec <= 0) {
+              stopCareTimer();
+              running = false;
+              triggerFeedback('finish');
+              document.getElementById('scStartBtn').textContent = '完了しました ✓';
             }
           }, 1000);
         }
@@ -2249,7 +3959,7 @@
             cycle++;
             if (cycle >= 3) {
               stopCareTimer();
-              playChime(660, 1.2);
+              triggerFeedback('finish');
               pEl.textContent = '完了しました';
               sEl.textContent = '✓';
               circle.style.transform = 'scale(1)';
@@ -2271,6 +3981,7 @@
 
     function stopCareTimer() {
       if (careInterval) { clearInterval(careInterval); careInterval = null; }
+      if (quoteInterval) { clearInterval(quoteInterval); quoteInterval = null; }
     }
 
     document.getElementById('closeCareBtn').addEventListener('click', () => {
@@ -2279,7 +3990,7 @@
     });
 
     // ==========================================
-    // 8. History View (2-Line Chart & Calendar)
+    // 10. History View (2-Line Chart, Calendar, Discreet Journal Archive)
     // ==========================================
     document.querySelectorAll('#chartPeriodSeg .seg-btn').forEach(b => {
       b.addEventListener('click', () => {
@@ -2312,12 +4023,12 @@
       drawHistoryChart();
       renderCalendar();
       renderSelectedDayRecords();
+      renderJournalArchive();
     }
 
     function getBucketKey(dateStr, period) {
       if (period === 'day') return dateStr;
-      if (period === 'month') return dateStr.slice(0, 7); // YYYY-MM
-      // Week: Monday of that week
+      if (period === 'month') return dateStr.slice(0, 7);
       const d = new Date(dateStr + 'T00:00:00');
       const day = d.getDay();
       const diff = (day === 0 ? -6 : 1 - day);
@@ -2332,17 +4043,15 @@
       const h = canvas.height;
       ctx.clearRect(0, 0, w, h);
 
-      // Only morning and study (exclude sleep from graph as requested)
       const filtered = records.filter(r => r.slot === 'morning' || r.slot === 'study');
       if (filtered.length === 0) {
         ctx.fillStyle = '#6E7771';
         ctx.font = '13px sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('「朝」または「勉強前」の記録がまだありません', w / 2, h / 2);
+        ctx.fillText('「朝」または「行動前」の記録がまだありません', w / 2, h / 2);
         return;
       }
 
-      // Group by bucket
       const buckets = {};
       for (const r of filtered) {
         const key = getBucketKey(r.date, chartPeriod);
@@ -2369,7 +4078,6 @@
       const plotW = w - padL - padR;
       const plotH = h - padT - padB;
 
-      // Grid lines
       ctx.strokeStyle = '#E4E1D8';
       ctx.lineWidth = 1;
       ctx.fillStyle = '#6E7771';
@@ -2388,7 +4096,6 @@
       const getX = (i) => keys.length === 1 ? padL + plotW / 2 : padL + (i / (keys.length - 1)) * plotW;
       const getY = (v) => padT + plotH - ((v - minVal) / (maxVal - minVal)) * plotH;
 
-      // X labels
       ctx.textAlign = 'center';
       keys.forEach((k, i) => {
         if (keys.length > 7 && i % 2 !== 0 && i !== keys.length - 1) return;
@@ -2396,7 +4103,6 @@
         ctx.fillText(lbl, getX(i), h - 8);
       });
 
-      // Draw series helper
       const drawSeries = (vals, color) => {
         ctx.strokeStyle = color;
         ctx.lineWidth = 2.5;
@@ -2479,7 +4185,7 @@
 
       const slots = [
         { key: 'morning', label: '🌅 朝' },
-        { key: 'study', label: '📚 勉強前' },
+        { key: 'study', label: '⚡ 行動前' },
         { key: 'sleep', label: '🌙 就寝前' }
       ];
 
@@ -2489,6 +4195,17 @@
         if (list.length === 0) continue;
         html += `<div class="slot-group-title">${s.label}</div>`;
         for (const r of list) {
+          let extraLine = '';
+          if (r.slot === 'study' && r.actionId) {
+            const ao = getActionObj(r.actionId);
+            extraLine += `・ ${ao.icon}${ao.label}前 `;
+          }
+          if (r.slot === 'morning' && r.sleepHours !== null && r.sleepHours !== undefined) {
+            extraLine += `・ 睡眠約${r.sleepHours}h `;
+          }
+          if (r.slot === 'sleep' && r.rating) {
+            extraLine += `・ ${FACE_MAP[r.rating]} `;
+          }
           html += `
             <div class="rec-row">
               <div onclick="openRecordInResult('${r.id}')" style="cursor:pointer; flex:1;">
@@ -2496,7 +4213,7 @@
                   スコア ${r.score} <span style="font-weight:500; font-size:12px; color:var(--text-muted);">(${r.typeLabel})</span>
                 </div>
                 <div class="muted" style="font-size:12px;">
-                  ${formatTimeHM(r.timestamp)} ・ BPM ${r.bpm} ・ HRV ${r.hrv}ms ${r.memo ? '・ ' + escapeHtml(r.memo) : ''}
+                  ${formatTimeHM(r.timestamp)} ・ BPM ${r.bpm} ・ HRV ${r.hrv}ms ${extraLine}${r.memo ? '・ ' + escapeHtml(r.memo) : ''}
                 </div>
               </div>
               <button class="rec-del" onclick="deleteRecord('${r.id}')">削除</button>
@@ -2505,6 +4222,31 @@
         }
       }
       box.innerHTML = html;
+    }
+
+    function renderJournalArchive() {
+      document.getElementById('journalCountSpan').textContent = journals.length;
+      const box = document.getElementById('journalArchiveList');
+      if (journals.length === 0) {
+        box.innerHTML = `<p class="muted" style="margin:6px 0 2px;">まだジャーナリングの記録はありません。</p>`;
+        return;
+      }
+      box.innerHTML = journals.slice(0, 30).map(j => `
+        <div class="journal-archive-item">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <span class="muted" style="font-size:11px;">${j.date} ${formatTimeHM(j.timestamp)}</span>
+            <button class="rec-del" onclick="deleteJournal('${j.id}')" style="font-size:11px;">削除</button>
+          </div>
+          <div style="white-space:pre-wrap;">${escapeHtml(j.text)}</div>
+        </div>
+      `).join('');
+    }
+
+    function deleteJournal(id) {
+      if (!confirm('このメモを削除しますか？')) return;
+      journals = journals.filter(j => j.id !== id);
+      saveJournalsStorage();
+      renderJournalArchive();
     }
 
     function openRecordInResult(id) {
@@ -2521,16 +4263,17 @@
     }
 
     function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
     }
 
-    // Export / Import JSON
+    // Export / Import JSON (Supports both v2 bundle and v1 array)
     document.getElementById('exportDataBtn').addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify(records, null, 2)], { type: 'application/json' });
+      const payload = { version: 2, records, goals: userGoals, journals };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `totonou-backup-${formatDateKey(new Date())}.json`;
+      a.download = `totonou-v2-backup-${formatDateKey(new Date())}.json`;
       a.click();
       URL.revokeObjectURL(url);
     });
@@ -2546,8 +4289,22 @@
       reader.onload = () => {
         try {
           const parsed = JSON.parse(reader.result);
-          if (!Array.isArray(parsed)) throw new Error();
-          records = parsed.sort((a, b) => a.timestamp - b.timestamp);
+          if (Array.isArray(parsed)) {
+            records = parsed.sort((a, b) => a.timestamp - b.timestamp);
+          } else if (parsed && Array.isArray(parsed.records)) {
+            records = parsed.records.sort((a, b) => a.timestamp - b.timestamp);
+            if (Array.isArray(parsed.goals) && parsed.goals.length) {
+              userGoals = parsed.goals;
+              saveGoalsStorage();
+              renderActionChips();
+            }
+            if (Array.isArray(parsed.journals)) {
+              journals = parsed.journals;
+              saveJournalsStorage();
+            }
+          } else {
+            throw new Error();
+          }
           saveRecords();
           renderHistoryView();
           alert('データを復元しました。');
@@ -2558,12 +4315,13 @@
       reader.readAsText(file);
     });
   </script>
-<section style="font-size: 13px; color: #666; padding: 24px 16px; max-width: 600px; margin: 0 auto; line-height: 1.6;">
-  <h2 style="font-size: 15px; font-weight: bold; margin-bottom: 8px;">自律神経の計測と1日のアドバイスで、毎日を心地よく</h2>
-  <p>
-    「最近なんかしんどい」「集中できない」と感じたときに、今のストレス状態や自律神経のバランスをチェックできるWebアプリです。毎日記録することであなたにあった理想的な生活をお届けします。
-    朝のスタートや就寝前のリラックスタイムに合わせて、睡眠の質や生活の質を高めるための1日のアドバイスを提案したり、その日の自律神経に基づいて最も効率よく勉強のできる方法をご提示します。日々の勉強サポートや体調管理にお役立てください。
-  </p>
-</section>
+
+  <section style="font-size: 13px; color: #666; padding: 24px 16px; max-width: 600px; margin: 0 auto; line-height: 1.6;">
+    <h2 style="font-size: 15px; font-weight: bold; margin-bottom: 8px;">自律神経の計測と1日のアドバイスで、毎日を心地よく</h2>
+    <p>
+      「最近なんかしんどい」「集中できない」と感じたときに、今のストレス状態や自律神経のバランスをチェックできるWebアプリです。毎日記録することであなたにあった理想的な生活をお届けします。
+      朝のスタートや就寝前のリラックスタイムに合わせて、睡眠の質や生活の質を高めるための1日のアドバイスを提案したり、勉強や筋トレなど行動前の自律神経に基づいて最も効率よく取り組める具体的な方法をご提示します。日々の勉強サポートや体調管理にお役立てください。
+    </p>
+  </section>
 </body>
 </html>
